@@ -1,4 +1,4 @@
-import { catalog } from "./fonts.js";
+import { catalog } from "./fonts.js?v=fd38e47cc0";
 
 const zh = navigator.language.toLowerCase().startsWith("zh");
 const messages = zh

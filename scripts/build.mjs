@@ -1,4 +1,4 @@
-// Vendors web fonts from npm and renders content/*.md into site/index.html.
+// Copies web fonts from npm and vendor/ and renders content/*.md into site/index.html.
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,7 +6,6 @@ import hljs from "highlight.js";
 import MarkdownIt from "markdown-it";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const modules = path.join(root, "node_modules");
 const fontsDir = path.join(root, "site/fonts");
 
 // `family` must match the family used in site/assets/fonts.js.
@@ -14,7 +13,7 @@ const sources = [
   {
     family: "Source Serif 4",
     dir: "source-serif-4",
-    package: "@fontsource-variable/source-serif-4",
+    from: "node_modules/@fontsource-variable/source-serif-4",
     css: ["opsz.css", "opsz-italic.css"],
     license: "LICENSE",
     script: "latin",
@@ -22,7 +21,7 @@ const sources = [
   {
     family: "Plus Jakarta Sans",
     dir: "plus-jakarta-sans",
-    package: "@fontsource-variable/plus-jakarta-sans",
+    from: "node_modules/@fontsource-variable/plus-jakarta-sans",
     css: ["wght.css", "wght-italic.css"],
     license: "LICENSE",
     script: "latin",
@@ -30,15 +29,47 @@ const sources = [
   {
     family: "Source Code Pro",
     dir: "source-code-pro",
-    package: "@fontsource-variable/source-code-pro",
+    from: "node_modules/@fontsource-variable/source-code-pro",
     css: ["wght.css", "wght-italic.css"],
+    license: "LICENSE",
+    script: "latin",
+  },
+  {
+    family: "Charter",
+    dir: "charter",
+    from: "vendor/charter",
+    css: ["charter.css"],
+    license: "LICENSE",
+    script: "latin",
+  },
+  {
+    family: "PT Sans",
+    dir: "pt-sans",
+    from: "node_modules/@fontsource/pt-sans",
+    css: ["400.css", "400-italic.css", "700.css", "700-italic.css"],
+    license: "LICENSE",
+    script: "latin",
+  },
+  {
+    family: "PT Serif",
+    dir: "pt-serif",
+    from: "node_modules/@fontsource/pt-serif",
+    css: ["400.css", "400-italic.css", "700.css", "700-italic.css"],
+    license: "LICENSE",
+    script: "latin",
+  },
+  {
+    family: "PT Mono",
+    dir: "pt-mono",
+    from: "node_modules/@fontsource/pt-mono",
+    css: ["400.css"],
     license: "LICENSE",
     script: "latin",
   },
   {
     family: "Noto Serif SC",
     dir: "noto-serif-sc",
-    package: "@fontsource-variable/noto-serif-sc",
+    from: "node_modules/@fontsource-variable/noto-serif-sc",
     css: ["wght.css"],
     license: "LICENSE",
     script: "cjk",
@@ -46,7 +77,7 @@ const sources = [
   {
     family: "LXGW WenKai",
     dir: "lxgw-wenkai",
-    package: "lxgw-wenkai-webfont",
+    from: "node_modules/lxgw-wenkai-webfont",
     css: ["lxgwwenkai-regular.css", "lxgwwenkai-bold.css"],
     license: "OFL.txt",
     script: "cjk",
@@ -54,7 +85,7 @@ const sources = [
   {
     family: "LXGW WenKai Mono",
     dir: "lxgw-wenkai-mono",
-    package: "lxgw-wenkai-webfont",
+    from: "node_modules/lxgw-wenkai-webfont",
     css: ["lxgwwenkaimono-regular.css", "lxgwwenkaimono-bold.css"],
     license: "OFL.txt",
     script: "cjk",
@@ -93,7 +124,7 @@ async function vendorFonts() {
   await rm(fontsDir, { recursive: true, force: true });
   const faces = [];
   for (const source of sources) {
-    const from = path.join(modules, source.package);
+    const from = path.join(root, source.from);
     const to = path.join(fontsDir, source.dir);
     await mkdir(to, { recursive: true });
     await cp(path.join(from, source.license), path.join(to, "LICENSE.txt"));

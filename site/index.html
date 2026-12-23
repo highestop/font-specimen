@@ -7,16 +7,18 @@
   <meta name="description" content="Preview Latin and Chinese typefaces together in body text and code.">
   <title>Font Specimen</title>
   <link rel="icon" href="./assets/icon.svg?v=3d7c70f42c" type="image/svg+xml">
-  <link rel="stylesheet" href="./fonts/fonts.css?v=edfc100ea7">
-  <link rel="stylesheet" href="./assets/style.css?v=21fbe39a32">
-  <script type="module" src="./assets/app.js?v=cfa308029e"></script>
+  <link rel="stylesheet" href="./fonts/fonts.css?v=37b42750ba">
+  <link rel="stylesheet" href="./assets/style.css?v=a62355131f">
+  <script type="module" src="./assets/app.js?v=ae3a081301"></script>
 </head>
 <body>
   <main>
     <section id="body">
       <div class="controls">
-        <div id="body-latin" class="switch" role="radiogroup" data-role="body" data-script="latin"></div>
-        <div id="body-chinese" class="switch" role="radiogroup" data-role="body" data-script="chinese"></div>
+        <span id="body-latin-label" class="name">UI Latin</span>
+        <div id="body-latin" class="switch" role="radiogroup" aria-labelledby="body-latin-label" data-role="body" data-script="latin"></div>
+        <span id="body-chinese-label" class="name">UI Chinese</span>
+        <div id="body-chinese" class="switch" role="radiogroup" aria-labelledby="body-chinese-label" data-role="body" data-script="chinese"></div>
       </div>
       <article lang="zh-CN" tabindex="0">
 <!-- body:start -->
@@ -40,8 +42,10 @@ Good typography is felt before it is noticed.</p>
     </section>
     <section id="code">
       <div class="controls">
-        <div id="code-latin" class="switch" role="radiogroup" data-role="code" data-script="latin"></div>
-        <div id="code-chinese" class="switch" role="radiogroup" data-role="code" data-script="chinese"></div>
+        <span id="code-latin-label" class="name">Code Latin</span>
+        <div id="code-latin" class="switch" role="radiogroup" aria-labelledby="code-latin-label" data-role="code" data-script="latin"></div>
+        <span id="code-chinese-label" class="name">Code Chinese</span>
+        <div id="code-chinese" class="switch" role="radiogroup" aria-labelledby="code-chinese-label" data-role="code" data-script="chinese"></div>
       </div>
       <article lang="zh-CN" tabindex="0">
 <!-- code:start -->

@@ -1,5 +1,6 @@
 // Font catalog. System entries come first and are the defaults.
 // `stack` is a CSS font-family list; web fonts are declared in ../fonts/fonts.css.
+// `installed` fonts cannot be hosted, so they are offered only on devices that have them.
 // Code fonts must be monospaced, including the Chinese ones.
 const system = { zh: "系统", en: "System" };
 
@@ -15,7 +16,11 @@ export const catalog = {
     latin: [
       { id: "system", name: system, stack: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui' },
       { id: "source-serif-4", name: "Source Serif 4", stack: '"Source Serif 4"', web: true },
+      { id: "charter", name: "Charter", stack: '"Charter"', web: true },
+      { id: "pt-serif", name: "PT Serif", stack: '"PT Serif"', web: true },
       { id: "plus-jakarta-sans", name: "Plus Jakarta Sans", stack: '"Plus Jakarta Sans"', web: true },
+      { id: "pt-sans", name: "PT Sans", stack: '"PT Sans"', web: true },
+      { id: "optima", name: "Optima", stack: '"Optima"', installed: true },
     ],
     chinese: [
       systemChinese,
@@ -38,6 +43,7 @@ export const catalog = {
     latin: [
       { id: "system", name: system, stack: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" },
       { id: "source-code-pro", name: "Source Code Pro", stack: '"Source Code Pro"', web: true },
+      { id: "pt-mono", name: "PT Mono", stack: '"PT Mono"', web: true },
     ],
     chinese: [
       systemChinese,

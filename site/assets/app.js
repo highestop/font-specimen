@@ -1,23 +1,29 @@
-import { catalog } from "./fonts.js?v=a3f34d2791";
+import { catalog } from "./fonts.js?v=e63061d413";
 
 const zh = navigator.language.toLowerCase().startsWith("zh");
 const messages = zh
   ? {
       title: "字体样张",
-      body: "正文",
+      body: "界面",
       code: "代码",
-      latin: "英文",
-      chinese: "中文",
+      "body-latin": "界面英文",
+      "body-chinese": "界面中文",
+      "code-latin": "代码英文",
+      "code-chinese": "代码中文",
       size: "字号",
+      missing: "此设备没有安装这款字体",
       failed: "字体加载失败，请刷新页面后重试",
     }
   : {
       title: "Font Specimen",
-      body: "Body",
+      body: "UI",
       code: "Code",
-      latin: "Latin",
-      chinese: "Chinese",
+      "body-latin": "UI Latin",
+      "body-chinese": "UI Chinese",
+      "code-latin": "Code Latin",
+      "code-chinese": "Code Chinese",
       size: "Size",
+      missing: "This font is not installed on your device",
       failed: "Couldn’t load the font. Reload the page to try again.",
     };
 
@@ -73,8 +79,9 @@ function check(group, id) {
 }
 
 function moveThumb(group) {
-  const { offsetLeft, offsetWidth } = checked(group).parentElement;
+  const { offsetLeft, offsetTop, offsetWidth } = checked(group).parentElement;
   group.style.setProperty("--thumb-left", `${offsetLeft}px`);
+  group.style.setProperty("--thumb-top", `${offsetTop}px`);
   group.style.setProperty("--thumb-width", `${offsetWidth}px`);
 }
 
@@ -98,12 +105,26 @@ async function choose(group) {
   group.classList.remove("loading");
 }
 
+// A missing font falls back, so its text is exactly as wide as the fallback alone.
+function isInstalled(font) {
+  const context = document.createElement("canvas").getContext("2d");
+  const width = (family) => {
+    context.font = `72px ${family}`;
+    return context.measureText("Hamburgefonstiv 0123").width;
+  };
+  return ["monospace", "serif"].some((fallback) => width(`${font.stack}, ${fallback}`) !== width(fallback));
+}
+
 function addOption(group, font) {
   const option = document.createElement("label");
   const input = document.createElement("input");
   input.type = "radio";
   input.name = group.id;
   input.value = font.id;
+  if (font.installed && !isInstalled(font)) {
+    input.disabled = true;
+    option.title = messages.missing;
+  }
   option.append(input, label(font));
   group.append(option);
 }
@@ -114,10 +135,11 @@ function resize() {
 }
 
 for (const group of switches) {
-  group.ariaLabel = `${messages[group.dataset.role]} · ${messages[group.dataset.script]}`;
+  document.querySelector(`#${group.id}-label`).textContent = messages[group.id];
   for (const font of optionsFor(group)) addOption(group, font);
   const saved = params.get(group.id);
-  check(group, optionsFor(group).some(({ id }) => id === saved) ? saved : "system");
+  const canUse = [...group.querySelectorAll("input:enabled")].some(({ value }) => value === saved);
+  check(group, canUse ? saved : "system");
   group.addEventListener("change", () => choose(group));
 }
 

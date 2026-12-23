@@ -29,7 +29,7 @@ const article = document.querySelector("article");
 const bar = document.querySelector("header");
 const status = document.querySelector("#status");
 const size = document.querySelector("#size");
-const selects = [...document.querySelectorAll("select")];
+const switches = [...document.querySelectorAll(".switch")];
 const params = new URLSearchParams(location.search);
 
 root.lang = zh ? "zh-CN" : "en";
@@ -60,7 +60,7 @@ function keepPosition(change) {
   window.scrollBy({ top: after.top + progress * after.height - top, behavior: "instant" });
 }
 
-const applied = Object.fromEntries(selects.map((select) => [select.id, optionsFor(select)[0]]));
+const applied = Object.fromEntries(switches.map((group) => [group.id, optionsFor(group)[0]]));
 
 // The Chinese face leads because it only covers CJK characters.
 // A system Chinese font also has Latin glyphs, so it follows the Latin face.
@@ -82,23 +82,47 @@ async function loadFont(font) {
   if (!faces.flat().length) throw new Error(`No faces matched ${font.stack}`);
 }
 
-async function choose(select) {
-  const font = optionsFor(select).find(({ id }) => id === select.value);
-  const field = select.closest("label");
+const checked = (group) => group.querySelector("input:checked");
+
+function check(group, id) {
+  group.querySelector(`input[value="${id}"]`).checked = true;
+  moveThumb(group);
+}
+
+function moveThumb(group) {
+  const { offsetLeft, offsetWidth } = checked(group).parentElement;
+  group.style.setProperty("--thumb-left", `${offsetLeft}px`);
+  group.style.setProperty("--thumb-width", `${offsetWidth}px`);
+}
+
+async function choose(group) {
+  const font = optionsFor(group).find(({ id }) => id === checked(group).value);
+  const isCurrent = () => checked(group).value === font.id;
   status.textContent = "";
-  field.classList.add("loading");
+  moveThumb(group);
+  group.classList.add("loading");
   try {
     await loadFont(font);
-    if (select.value !== font.id) return;
-    applied[select.id] = font;
+    if (!isCurrent()) return;
+    applied[group.id] = font;
     keepPosition(applyFonts);
-    save(select.id, font.id, "system");
+    save(group.id, font.id, "system");
   } catch {
-    if (select.value !== font.id) return;
-    select.value = applied[select.id].id;
+    if (!isCurrent()) return;
+    check(group, applied[group.id].id);
     status.textContent = messages.failed;
   }
-  field.classList.remove("loading");
+  group.classList.remove("loading");
+}
+
+function addOption(group, font) {
+  const option = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = group.id;
+  input.value = font.id;
+  option.append(input, label(font));
+  group.append(option);
 }
 
 function resize() {
@@ -106,13 +130,18 @@ function resize() {
   keepPosition(() => root.style.setProperty("--base-size", `${size.value}px`));
 }
 
-for (const select of selects) {
-  select.ariaLabel = `${messages[select.dataset.role]} · ${messages[select.dataset.script]}`;
-  select.append(...optionsFor(select).map((font) => new Option(label(font), font.id)));
-  const saved = params.get(select.id);
-  if (optionsFor(select).some(({ id }) => id === saved)) select.value = saved;
-  select.addEventListener("change", () => choose(select));
+for (const group of switches) {
+  group.ariaLabel = `${messages[group.dataset.role]} · ${messages[group.dataset.script]}`;
+  for (const font of optionsFor(group)) addOption(group, font);
+  const saved = params.get(group.id);
+  check(group, optionsFor(group).some(({ id }) => id === saved) ? saved : "system");
+  group.addEventListener("change", () => choose(group));
 }
+
+new ResizeObserver(() => {
+  root.style.setProperty("--bar-height", `${bar.offsetHeight}px`);
+  switches.forEach(moveThumb);
+}).observe(bar);
 
 size.value = Number(params.get("size")) || DEFAULT_SIZE;
 size.addEventListener("input", resize);
@@ -120,4 +149,4 @@ size.addEventListener("change", () => save("size", size.value, String(DEFAULT_SI
 
 applyFonts();
 resize();
-for (const select of selects) if (select.value !== "system") choose(select);
+for (const group of switches) if (checked(group).value !== "system") choose(group);

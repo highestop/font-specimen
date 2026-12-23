@@ -14,18 +14,18 @@
 <body>
   <header>
     <form autocomplete="off">
-      <fieldset>
-        <legend data-text="body">Body</legend>
-        <label><select id="body-latin" data-role="body" data-script="latin"></select></label>
-        <label><select id="body-chinese" data-role="body" data-script="chinese"></select></label>
-      </fieldset>
-      <fieldset>
-        <legend data-text="code">Code</legend>
-        <label><select id="code-latin" data-role="code" data-script="latin"></select></label>
-        <label><select id="code-chinese" data-role="code" data-script="chinese"></select></label>
-      </fieldset>
+      <div class="row" role="group" aria-labelledby="body-label">
+        <span id="body-label" class="name" data-text="body">Body</span>
+        <div id="body-latin" class="switch" role="radiogroup" data-role="body" data-script="latin"></div>
+        <div id="body-chinese" class="switch" role="radiogroup" data-role="body" data-script="chinese"></div>
+      </div>
+      <div class="row" role="group" aria-labelledby="code-label">
+        <span id="code-label" class="name" data-text="code">Code</span>
+        <div id="code-latin" class="switch" role="radiogroup" data-role="code" data-script="latin"></div>
+        <div id="code-chinese" class="switch" role="radiogroup" data-role="code" data-script="chinese"></div>
+      </div>
       <div class="size">
-        <label for="size" data-text="size">Size</label>
+        <label for="size" class="name" data-text="size">Size</label>
         <input id="size" type="range" min="12" max="24" step="1" value="16">
         <output for="size">16 px</output>
       </div>

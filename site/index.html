@@ -4,170 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Preview Latin and Chinese typefaces together on a real Markdown page.">
+  <meta name="description" content="Preview Latin and Chinese typefaces together in body text and code.">
   <title>Font Specimen</title>
   <link rel="icon" href="./assets/icon.svg?v=3d7c70f42c" type="image/svg+xml">
-  <link rel="stylesheet" href="./fonts/fonts.css?v=f87c46e4ef">
-  <link rel="stylesheet" href="./assets/style.css?v=631a349630">
-  <script type="module" src="./assets/app.js?v=f40b9ce4ff"></script>
+  <link rel="stylesheet" href="./fonts/fonts.css?v=edfc100ea7">
+  <link rel="stylesheet" href="./assets/style.css?v=21fbe39a32">
+  <script type="module" src="./assets/app.js?v=cfa308029e"></script>
 </head>
 <body>
-  <header>
-    <form autocomplete="off">
-      <div class="row" role="group" aria-labelledby="body-label">
-        <span id="body-label" class="name" data-text="body">Body</span>
+  <main>
+    <section id="body">
+      <div class="controls">
         <div id="body-latin" class="switch" role="radiogroup" data-role="body" data-script="latin"></div>
         <div id="body-chinese" class="switch" role="radiogroup" data-role="body" data-script="chinese"></div>
       </div>
-      <div class="row" role="group" aria-labelledby="code-label">
-        <span id="code-label" class="name" data-text="code">Code</span>
+      <article lang="zh-CN" tabindex="0">
+<!-- body:start -->
+<h1>字体的声音 The Voice of Type</h1>
+<p>好的字体不会抢走文字的注意力。<strong>粗体用来强调</strong>，<em>斜体表示语气</em>，<s>删掉的内容</s> 会留下痕迹，<a href="#">链接 a link</a> 也要一眼认出。</p>
+<h2>中英混排 Mixed Script</h2>
+<p>中文与 English 混排时，看数字 2026、99.5% 和 $1,280 是否落在同一条基线上，再看“引号”、《书名》和（括号）。</p>
+<p>The quick brown fox jumps over the lazy dog. Look closely at <em>a</em>, <em>g</em>, <em>Q</em> and <em>&amp;</em>.</p>
+<h3>疏密之间 Rhythm</h3>
+<ul>
+<li>笔画少的字看留白：一、二、人、口</li>
+<li>笔画多的字看清晰度：鹰、赢、囊、麟</li>
+<li>Pairs worth checking: AV, To, fi, ffl</li>
+</ul>
+<blockquote>
+<p>排版的目的，是让文字更容易被读完。
+Good typography is felt before it is noticed.</p>
+</blockquote>
+<!-- body:end -->
+      </article>
+    </section>
+    <section id="code">
+      <div class="controls">
         <div id="code-latin" class="switch" role="radiogroup" data-role="code" data-script="latin"></div>
         <div id="code-chinese" class="switch" role="radiogroup" data-role="code" data-script="chinese"></div>
       </div>
-      <div class="size">
-        <label for="size" class="name" data-text="size">Size</label>
-        <input id="size" type="range" min="12" max="24" step="1" value="16">
-        <output for="size">16 px</output>
-      </div>
-    </form>
-    <p id="status" role="status"></p>
-  </header>
-  <main>
-    <article lang="zh-CN">
-<!-- sample:start -->
-<h1 id="字体的声音-the-voice-of-type">字体的声音 The Voice of Type</h1>
-<p>好的字体不会抢走文字的注意力。它决定一段话读起来是轻是重，是快是慢。Good typography is felt before it is noticed, and a familiar sentence can sound entirely new in another face.</p>
-<p>这一页用同一篇文章比较不同的字体。<strong>粗体用来强调</strong>，<em>斜体表示语气</em>，<em><strong>两者也可以叠加</strong></em>，<s>删掉的内容</s> 会留下痕迹。正文里还会遇到 <a href="#%E4%BA%8C%E7%BA%A7%E6%A0%87%E9%A2%98-heading-two">一个链接 a link</a>、<code>inline code 行内代码</code>，以及 <kbd>⌘</kbd> <kbd>K</kbd> 这样的按键。</p>
-<h2 id="二级标题-heading-two">二级标题 Heading Two</h2>
-<p>中文与 English 混排时，要留意 x-height 与汉字的大小是否相称，数字 2026、99.5% 和 $1,280 是否落在同一条基线上。标点也值得细看：“引号”、《书名》、（括号）、省略号……以及破折号 —— 它们决定了行文的节奏。</p>
-<p>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. Look closely at <em>a</em>, <em>g</em>, <em>Q</em> and <em>&amp;</em>, then at pairs such as AV, To, fi and ffl.</p>
-<h3 id="三级标题-heading-three">三级标题 Heading Three</h3>
-<p>天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。寒来暑往，秋收冬藏。闰余成岁，律吕调阳。</p>
-<h4 id="四级标题-heading-four">四级标题 Heading Four</h4>
-<p>笔画少的字看留白，如“一、二、人、口”；笔画多的字看清晰度，如“鹰、赢、囊、麟”。</p>
-<h5 id="五级标题-heading-five">五级标题 Heading Five</h5>
-<p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !?&amp;@#%()[]{}</p>
-<h6 id="六级标题-heading-six">六级标题 Heading Six</h6>
-<p>最小的一级标题，应当仍然能和正文区分开。The smallest heading should still read as a heading.</p>
-<h2 id="引用-quotes">引用 Quotes</h2>
-<blockquote>
-<p>排版的目的，是让文字更容易被读完。</p>
-<p>Leave enough space, and the words will find their own pace.</p>
-<blockquote>
-<p>嵌套的引用 A nested quote，再缩进一层。</p>
-</blockquote>
-</blockquote>
-<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p>切换字体时，留意这段提示的字重和行距。Watch the weight and the line spacing.</p>
-</div>
-<div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg class="octicon octicon-alert mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p><p>缩小到 12 px 后，再看看笔画多的汉字是否清楚。Check dense characters at small sizes.</p>
-</div>
-<h2 id="列表-lists">列表 Lists</h2>
-<ul>
-<li>衬线体 Serif
-<ul>
-<li>笔画末端有装饰，适合长文阅读</li>
-<li>Contrast between thick and thin strokes</li>
-</ul>
-</li>
-<li>无衬线体 Sans-serif</li>
-<li>楷体 Kai，带有手写的温度</li>
-</ul>
-<ol>
-<li>选一款英文字体 Pick a Latin face</li>
-<li>选一款中文字体 Pick a Chinese face
-<ol>
-<li>比较字面大小 Compare the apparent size</li>
-<li>比较笔画粗细 Compare the stroke weight</li>
-</ol>
-</li>
-<li>调整字号，再读一遍 Resize and read again</li>
-</ol>
-<ul class="contains-task-list">
-<li class="task-list-item"><label><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> 正文 Body text</label></li>
-<li class="task-list-item"><label><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> 代码 Code</label></li>
-<li class="task-list-item"><label><input class="task-list-item-checkbox" disabled="" type="checkbox"> 找到最喜欢的组合 Find a favourite pair</label></li>
-</ul>
-<h2 id="代码-code">代码 Code</h2>
-<p>等宽字体要能分清 <code>0O</code>、<code>1lI|</code>、<code>`'&quot;</code> 和 <code>{}[]()</code>。中文注释的大小与行距也应当舒服。</p>
-<pre><code class="language-ts"><span class="hljs-comment">// 根据基础字号计算标题大小</span>
-<span class="hljs-keyword">type</span> <span class="hljs-title class_">Level</span> = <span class="hljs-number">1</span> | <span class="hljs-number">2</span> | <span class="hljs-number">3</span> | <span class="hljs-number">4</span> | <span class="hljs-number">5</span> | <span class="hljs-number">6</span>;
+      <article lang="zh-CN" tabindex="0">
+<!-- code:start -->
+<pre><code class="language-ts"><span class="hljs-comment">// <span class="cjk">根据基础字号计算标题大小</span></span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Level</span> = <span class="hljs-number">1</span> | <span class="hljs-number">2</span> | <span class="hljs-number">3</span>;
+<span class="hljs-keyword">const</span> scale = { <span class="hljs-number">1</span>: <span class="hljs-number">2</span>, <span class="hljs-number">2</span>: <span class="hljs-number">1.5</span>, <span class="hljs-number">3</span>: <span class="hljs-number">1.2</span> };
 
-<span class="hljs-keyword">const</span> <span class="hljs-attr">scale</span>: <span class="hljs-title class_">Record</span>&lt;<span class="hljs-title class_">Level</span>, <span class="hljs-built_in">number</span>&gt; = { <span class="hljs-number">1</span>: <span class="hljs-number">2</span>, <span class="hljs-number">2</span>: <span class="hljs-number">1.5</span>, <span class="hljs-number">3</span>: <span class="hljs-number">1.25</span>, <span class="hljs-number">4</span>: <span class="hljs-number">1.1</span>, <span class="hljs-number">5</span>: <span class="hljs-number">1</span>, <span class="hljs-number">6</span>: <span class="hljs-number">0.9</span> };
-
-<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">headingSize</span>(<span class="hljs-params"><span class="hljs-attr">base</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">level</span>: <span class="hljs-title class_">Level</span></span>): <span class="hljs-built_in">string</span> {
-  <span class="hljs-keyword">if</span> (base &lt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;字号必须大于 0&quot;</span>);
-  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${(base * scale[level]).toFixed(<span class="hljs-number">2</span>)}</span>px`</span>; <span class="hljs-comment">// =&gt; &quot;32.00px&quot;</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">size</span>(<span class="hljs-params"><span class="hljs-attr">base</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">level</span>: <span class="hljs-title class_">Level</span></span>) {
+  <span class="hljs-keyword">if</span> (base &lt;= <span class="hljs-number">0</span>) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;<span class="cjk">字号必须大于</span> 0&quot;</span>);
+  }
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${base * scale[level]}</span>px`</span>; <span class="hljs-comment">// <span class="cjk">例如</span> &quot;32px&quot;</span>
 }
-</code></pre>
-<pre><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">greet</span>(<span class="hljs-params">name: <span class="hljs-built_in">str</span> = <span class="hljs-string">&quot;世界&quot;</span></span>) -&gt; <span class="hljs-built_in">str</span>:
-    <span class="hljs-string">&quot;&quot;&quot;返回一句问候 Return a greeting.&quot;&quot;&quot;</span>
-    <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;你好，<span class="hljs-subst">{name}</span>！Hello, <span class="hljs-subst">{name}</span>!&quot;</span>
 
-<span class="hljs-keyword">assert</span> greet() != <span class="hljs-string">&quot;&quot;</span> <span class="hljs-keyword">and</span> <span class="hljs-number">0o17</span> == <span class="hljs-number">15</span>
+<span class="hljs-comment">// <span class="cjk">容易混淆的字符</span> 0O 1lI| `&#x27;&quot; {}[]() =&gt; !==</span>
 </code></pre>
-<pre><code class="language-diff"><span class="hljs-deletion">- font-family: serif;</span>
-<span class="hljs-addition">+ font-family: &quot;Source Serif 4&quot;, &quot;Noto Serif SC&quot;, serif; /* 中英文分开设置 */</span>
+<pre><code class="language-text">+----------+----------+----------+
+| <span class="cjk">字体</span>     | Latin    | <span class="cjk">中文</span>     |
++----------+----------+----------+
+| <span class="cjk">一个汉字</span> | 12345678 | <span class="cjk">四个汉字</span> |
+| <span class="cjk">占两格</span>   | abcdefgh | <span class="cjk">对得齐吗</span> |
++----------+----------+----------+
 </code></pre>
-<pre><code class="language-text">+----------+----------+
-| il1I|    | O0oQ     |
-+----------+----------+
-| -&gt; =&gt; != | &lt;= &gt;= == |
-+----------+----------+
-</code></pre>
-<h2 id="表格-table">表格 Table</h2>
-<div class="table" tabindex="0">
-<table>
-<thead>
-<tr>
-<th style="text-align:left">样式 Style</th>
-<th style="text-align:left">用途 Use</th>
-<th style="text-align:center">字重 Weight</th>
-<th style="text-align:right">倍率 Scale</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">标题 Heading</td>
-<td style="text-align:left">建立层级</td>
-<td style="text-align:center">700</td>
-<td style="text-align:right">2.00</td>
-</tr>
-<tr>
-<td style="text-align:left">正文 Body</td>
-<td style="text-align:left">连续阅读 Long reading</td>
-<td style="text-align:center">400</td>
-<td style="text-align:right">1.00</td>
-</tr>
-<tr>
-<td style="text-align:left">代码 <code>code</code></td>
-<td style="text-align:left">精确辨认 Precision</td>
-<td style="text-align:center">400</td>
-<td style="text-align:right">0.90</td>
-</tr>
-</tbody>
-</table>
-</div>
-<h2 id="图片与其他-media-and-more">图片与其他 Media and More</h2>
-<p><img src="./assets/anatomy.svg?v=5bb5cd0c52" alt="由基线、x 字高和大写字高组成的字体示意图 Baseline, x-height and cap height"></p>
-<p>水的化学式是 H<sub>2</sub>O，面积单位是 m<sup>2</sup>。脚注会出现在文末<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>，也可以用英文书写<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup>。</p>
-<details>
-<summary>展开更多 Show more</summary>
-<p>折叠内容同样使用当前的字体。Collapsed content follows the same typefaces.</p>
-</details>
-<hr>
-<p>读到这里，换一组字体，再从头看一遍。Now change the pair and read it all again.</p>
-<hr class="footnotes-sep">
-<section class="footnotes">
-<ol class="footnotes-list">
-<li id="fn1" class="footnote-item"><p>脚注的字号更小，适合检查小字的清晰度。 <a href="#fnref1" class="footnote-backref">↩︎</a></p>
-</li>
-<li id="fn2" class="footnote-item"><p>Footnotes are set smaller, which makes them a good test of legibility. <a href="#fnref2" class="footnote-backref">↩︎</a></p>
-</li>
-</ol>
-</section>
-<!-- sample:end -->
-    </article>
+<!-- code:end -->
+      </article>
+    </section>
   </main>
-  <footer><a href="https://github.com/highestop/font-specimen">GitHub</a></footer>
+  <footer>
+    <div class="size">
+      <label for="size">Size</label>
+      <input id="size" type="range" min="12" max="24" step="1" value="16" autocomplete="off">
+      <output for="size">16 px</output>
+    </div>
+    <p id="status" role="status"></p>
+    <a href="https://github.com/highestop/font-specimen">GitHub</a>
+  </footer>
 </body>
 </html>

@@ -1,12 +1,9 @@
-// Vendors web fonts from npm and renders content/sample.md into site/index.html.
+// Vendors web fonts from npm and renders content/*.md into site/index.html.
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import hljs from "highlight.js";
 import MarkdownIt from "markdown-it";
-import footnote from "markdown-it-footnote";
-import alerts from "markdown-it-github-alerts";
-import taskLists from "markdown-it-task-lists";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const modules = path.join(root, "node_modules");
@@ -51,6 +48,14 @@ const sources = [
     dir: "lxgw-wenkai",
     package: "lxgw-wenkai-webfont",
     css: ["lxgwwenkai-regular.css", "lxgwwenkai-bold.css"],
+    license: "OFL.txt",
+    script: "cjk",
+  },
+  {
+    family: "LXGW WenKai Mono",
+    dir: "lxgw-wenkai-mono",
+    package: "lxgw-wenkai-webfont",
+    css: ["lxgwwenkaimono-regular.css", "lxgwwenkaimono-bold.css"],
     license: "OFL.txt",
     script: "cjk",
   },
@@ -116,30 +121,30 @@ async function vendorFonts() {
   await writeFile(path.join(fontsDir, "fonts.css"), `${faces.join("\n")}\n`);
 }
 
-async function renderSample() {
-  const md = new MarkdownIt({
-    html: true,
-    highlight: (code, language) =>
-      hljs.getLanguage(language) ? hljs.highlight(code, { language }).value : "",
-  });
-  md.use(footnote).use(taskLists, { label: true }).use(alerts);
-  md.core.ruler.push("heading_ids", ({ tokens }) => {
-    tokens.forEach((token, i) => {
-      if (token.type !== "heading_open") return;
-      token.attrSet("id", tokens[i + 1].content.toLowerCase().replaceAll(" ", "-"));
-    });
-  });
-  // Wide tables scroll inside their own box instead of widening the page.
-  md.renderer.rules.table_open = () => '<div class="table" tabindex="0">\n<table>\n';
-  md.renderer.rules.table_close = () => "</table>\n</div>\n";
+// Marks Chinese text in code, so CSS can fit each character to two Latin columns.
+const chineseRun = new RegExp(
+  `[${CJK.map(([low, high]) => `\\u{${hex(low)}}-\\u{${hex(high)}}`).join("")}]+`,
+  "gu",
+);
 
+async function renderSamples() {
+  const md = new MarkdownIt({
+    highlight: (code, language) =>
+      (hljs.getLanguage(language) ? hljs.highlight(code, { language }).value : md.utils.escapeHtml(code)).replace(
+        chineseRun,
+        '<span class="cjk">$&</span>',
+      ),
+  });
   const file = path.join(root, "site/index.html");
-  const page = await readFile(file, "utf8");
-  const slot = /(<!-- sample:start -->)[\s\S]*(<!-- sample:end -->)/;
-  if (!slot.test(page)) throw new Error("Sample markers are missing from site/index.html");
-  const html = md.render(await readFile(path.join(root, "content/sample.md"), "utf8"));
-  await writeFile(file, page.replace(slot, (_, start, end) => `${start}\n${html}${end}`));
+  let page = await readFile(file, "utf8");
+  for (const name of ["body", "code"]) {
+    const slot = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*(<!-- ${name}:end -->)`);
+    if (!slot.test(page)) throw new Error(`The ${name} markers are missing from site/index.html`);
+    const html = md.render(await readFile(path.join(root, `content/${name}.md`), "utf8"));
+    page = page.replace(slot, (_, start, end) => `${start}\n${html}${end}`);
+  }
+  await writeFile(file, page);
 }
 
 await vendorFonts();
-await renderSample();
+await renderSamples();

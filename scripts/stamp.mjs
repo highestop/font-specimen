@@ -26,7 +26,6 @@ async function stamp(file, assets) {
 await stamp("assets/app.js", ["./fonts.js"]);
 await stamp("index.html", [
   "./assets/icon.svg",
-  "./assets/anatomy.svg",
   "./fonts/fonts.css",
   "./assets/style.css",
   "./assets/app.js",

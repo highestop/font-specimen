@@ -12,7 +12,8 @@ const messages = zh
       "code-chinese": "代码中文",
       size: "字号",
       missing: "此设备没有安装这款字体",
-      failed: "字体加载失败，请刷新页面后重试",
+      loading: "正在加载",
+      failed: "部分字体加载失败，请刷新页面后重试",
     }
   : {
       title: "Font Specimen",
@@ -24,7 +25,8 @@ const messages = zh
       "code-chinese": "Code Chinese",
       size: "Size",
       missing: "This font is not installed on your device",
-      failed: "Couldn’t load the font. Reload the page to try again.",
+      loading: "Loading",
+      failed: "Some fonts couldn’t load. Reload the page to try again.",
     };
 
 const DEFAULT_SIZE = 16;
@@ -63,20 +65,15 @@ function applyFonts() {
   }
 }
 
-// Load every glyph the sample needs first, so the preview changes in one step.
+// Loads every glyph and style the sample uses, so switching never waits or flickers.
 async function loadFont(font, role) {
-  if (!font.web) return;
   const text = document.querySelector(`#${role} article`).textContent;
-  const faces = await Promise.all([400, 700].map((weight) => document.fonts.load(`${weight} 16px ${font.stack}`, text)));
+  const styles = role === "body" ? ["400", "700", "italic 400"] : ["400", "700"];
+  const faces = await Promise.all(styles.map((style) => document.fonts.load(`${style} 16px ${font.stack}`, text)));
   if (!faces.flat().length) throw new Error(`No faces matched ${font.stack}`);
 }
 
 const checked = (group) => group.querySelector("input:checked");
-
-function check(group, id) {
-  group.querySelector(`input[value="${id}"]`).checked = true;
-  moveThumb(group);
-}
 
 function moveThumb(group) {
   const { offsetLeft, offsetTop, offsetWidth } = checked(group).parentElement;
@@ -85,24 +82,11 @@ function moveThumb(group) {
   group.style.setProperty("--thumb-width", `${offsetWidth}px`);
 }
 
-async function choose(group) {
-  const font = optionsFor(group).find(({ id }) => id === checked(group).value);
-  const isCurrent = () => checked(group).value === font.id;
-  status.textContent = "";
+function apply(group, id) {
+  group.querySelector(`input[value="${id}"]`).checked = true;
+  applied[group.id] = optionsFor(group).find((font) => font.id === id);
   moveThumb(group);
-  group.classList.add("loading");
-  try {
-    await loadFont(font, group.dataset.role);
-    if (!isCurrent()) return;
-    applied[group.id] = font;
-    applyFonts();
-    save(group.id, font.id, "system");
-  } catch {
-    if (!isCurrent()) return;
-    check(group, applied[group.id].id);
-    status.textContent = messages.failed;
-  }
-  group.classList.remove("loading");
+  applyFonts();
 }
 
 // A missing font falls back, so its text is exactly as wide as the fallback alone.
@@ -121,12 +105,31 @@ function addOption(group, font) {
   input.type = "radio";
   input.name = group.id;
   input.value = font.id;
-  if (font.installed && !isInstalled(font)) {
+  option.append(input, label(font));
+  group.append(option);
+  if (font.web) {
+    unlockWhenLoaded(group, font, option, input);
+  } else if (font.installed && !isInstalled(font)) {
     input.disabled = true;
     option.title = messages.missing;
   }
-  option.append(input, label(font));
-  group.append(option);
+}
+
+async function unlockWhenLoaded(group, font, option, input) {
+  input.disabled = true;
+  option.classList.add("loading");
+  option.title = messages.loading;
+  try {
+    await loadFont(font, group.dataset.role);
+    input.disabled = false;
+    option.title = "";
+    // The font saved in the address applies now, unless another one was picked meanwhile.
+    if (params.get(group.id) === font.id) apply(group, font.id);
+  } catch {
+    option.title = messages.failed;
+    status.textContent = messages.failed;
+  }
+  option.classList.remove("loading");
 }
 
 function resize() {
@@ -137,10 +140,14 @@ function resize() {
 for (const group of switches) {
   document.querySelector(`#${group.id}-label`).textContent = messages[group.id];
   for (const font of optionsFor(group)) addOption(group, font);
-  const saved = params.get(group.id);
-  const canUse = [...group.querySelectorAll("input:enabled")].some(({ value }) => value === saved);
-  check(group, canUse ? saved : "system");
-  group.addEventListener("change", () => choose(group));
+  // A saved web font is still loading here, and applies itself later.
+  const saved = [...group.querySelectorAll("input:enabled")].find(({ value }) => value === params.get(group.id));
+  apply(group, saved ? saved.value : "system");
+  group.addEventListener("change", () => {
+    const { value } = checked(group);
+    apply(group, value);
+    save(group.id, value, "system");
+  });
 }
 
 const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => moveThumb(target)));
@@ -150,6 +157,4 @@ size.value = Number(params.get("size")) || DEFAULT_SIZE;
 size.addEventListener("input", resize);
 size.addEventListener("change", () => save("size", size.value, String(DEFAULT_SIZE)));
 
-applyFonts();
 resize();
-for (const group of switches) if (checked(group).value !== "system") choose(group);

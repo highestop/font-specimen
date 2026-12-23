@@ -1,26 +1,13 @@
 // Font catalog. System entries come first and are the defaults.
 // `stack` is a CSS font-family list; web fonts are declared in ../fonts/fonts.css.
+// Code fonts must be monospaced, including the Chinese ones.
 const system = { zh: "系统", en: "System" };
 
-const chinese = [
-  {
-    id: "system",
-    name: system,
-    stack: '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"',
-  },
-  {
-    id: "noto-serif-sc",
-    name: { zh: "思源宋体", en: "Noto Serif SC" },
-    stack: '"Noto Serif SC"',
-    web: true,
-  },
-  {
-    id: "lxgw-wenkai",
-    name: { zh: "霞鹜文楷", en: "LXGW WenKai" },
-    stack: '"LXGW WenKai"',
-    web: true,
-  },
-];
+const systemChinese = {
+  id: "system",
+  name: system,
+  stack: '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"',
+};
 
 export const catalog = {
   body: {
@@ -30,7 +17,21 @@ export const catalog = {
       { id: "source-serif-4", name: "Source Serif 4", stack: '"Source Serif 4"', web: true },
       { id: "plus-jakarta-sans", name: "Plus Jakarta Sans", stack: '"Plus Jakarta Sans"', web: true },
     ],
-    chinese,
+    chinese: [
+      systemChinese,
+      {
+        id: "noto-serif-sc",
+        name: { zh: "思源宋体", en: "Noto Serif SC" },
+        stack: '"Noto Serif SC"',
+        web: true,
+      },
+      {
+        id: "lxgw-wenkai",
+        name: { zh: "霞鹜文楷", en: "LXGW WenKai" },
+        stack: '"LXGW WenKai"',
+        web: true,
+      },
+    ],
   },
   code: {
     generic: "monospace",
@@ -38,6 +39,14 @@ export const catalog = {
       { id: "system", name: system, stack: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" },
       { id: "source-code-pro", name: "Source Code Pro", stack: '"Source Code Pro"', web: true },
     ],
-    chinese,
+    chinese: [
+      systemChinese,
+      {
+        id: "lxgw-wenkai-mono",
+        name: { zh: "霞鹜文楷等宽", en: "LXGW WenKai Mono" },
+        stack: '"LXGW WenKai Mono"',
+        web: true,
+      },
+    ],
   },
 };

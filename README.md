@@ -10,7 +10,7 @@ See how Latin and Chinese typefaces look together, in body text and in code.
 
 ## What You Can Do
 
-- **Compare body text and code side by side**: both fit on one screen, and each side has its own Latin and Chinese fonts.
+- **Compare interface text and code side by side**: both fit on one screen, and each side has its own Latin and Chinese fonts.
 - **Check code alignment**: code fonts are monospaced, and one Chinese character always takes two Latin columns.
 - **Resize everything at once**: headings, body text and code scale with the base size.
 - **Share a combination**: your choices are kept in the page address.
@@ -23,14 +23,21 @@ System fonts are the default, so the starting look depends on your device.
 
 | Font | Script | Available for | License |
 | --- | --- | --- | --- |
-| [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Latin | Body | OFL 1.1 |
-| [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | Latin | Body | OFL 1.1 |
+| [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Latin | Interface | OFL 1.1 |
+| [Charter](https://practicaltypography.com/charter.html) | Latin | Interface | Bitstream Charter license |
+| [PT Serif](https://fonts.google.com/specimen/PT+Serif) | Latin | Interface | OFL 1.1 |
+| [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | Latin | Interface | OFL 1.1 |
+| [PT Sans](https://fonts.google.com/specimen/PT+Sans) | Latin | Interface | OFL 1.1 |
+| Optima | Latin | Interface | Commercial, not included |
 | [Source Code Pro](https://github.com/adobe-fonts/source-code-pro) | Latin | Code | OFL 1.1 |
-| [Noto Serif SC](https://github.com/notofonts/noto-cjk) | Chinese | Body | OFL 1.1 |
-| [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) | Chinese | Body | OFL 1.1 |
+| [PT Mono](https://fonts.google.com/specimen/PT+Mono) | Latin | Code | OFL 1.1 |
+| [Noto Serif SC](https://github.com/notofonts/noto-cjk) | Chinese | Interface | OFL 1.1 |
+| [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) | Chinese | Interface | OFL 1.1 |
 | [LXGW WenKai Mono](https://github.com/lxgw/LxgwWenKai) | Chinese | Code | OFL 1.1 |
 
-Font files are served with the site. There are no analytics and no third-party requests.
+Optima uses the copy that comes with macOS and iOS, and is unavailable on devices without it. BITSTREAM CHARTER is a registered trademark of Bitstream Inc.
+
+All other font files are served with the site. There are no analytics and no third-party requests.
 
 ## Run Locally
 
@@ -42,7 +49,7 @@ Then open `http://127.0.0.1:4173`. This needs Python 3, but no install step.
 
 To add a font or edit the sample:
 
-1. Install the font's npm package, then add it to `sources` in `scripts/build.mjs`.
+1. Install the font’s npm package, or put its files and license in `vendor/`, then add it to `sources` in `scripts/build.mjs`.
 2. List it in `site/assets/fonts.js`. Code fonts must be monospaced.
 3. Edit `content/body.md` or `content/code.md` if you want different content.
 4. Run `npm ci` and `npm run build`, then commit the updated `site/`.

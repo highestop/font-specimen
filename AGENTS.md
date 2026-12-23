@@ -1,6 +1,7 @@
 # AGENTS
 
 - Keep the page minimal. Fonts and size are the product; add other controls only when asked.
+- Preload every web font. Keep its option disabled until it has loaded, so switching is always instant.
 - System fonts stay the default. Language and appearance follow the browser and system.
 - Body text is on the left and code is on the right. Keep the samples short enough to fit one 1280 × 720 screen at the default size.
 - Every code font must be monospaced, Chinese included. One Chinese character takes exactly two Latin columns; check this for every font pair.

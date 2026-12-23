@@ -17,7 +17,6 @@ export const catalog = {
       { id: "system", name: system, stack: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui' },
       { id: "source-serif-4", name: "Source Serif 4", stack: '"Source Serif 4"', web: true },
       { id: "charter", name: "Charter", stack: '"Charter"', web: true },
-      { id: "pt-serif", name: "PT Serif", stack: '"PT Serif"', web: true },
       { id: "plus-jakarta-sans", name: "Plus Jakarta Sans", stack: '"Plus Jakarta Sans"', web: true },
       { id: "pt-sans", name: "PT Sans", stack: '"PT Sans"', web: true },
       { id: "optima", name: "Optima", stack: '"Optima"', installed: true },

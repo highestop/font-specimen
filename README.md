@@ -25,7 +25,6 @@ System fonts are the default, so the starting look depends on your device.
 | --- | --- | --- | --- |
 | [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Latin | Interface | OFL 1.1 |
 | [Charter](https://practicaltypography.com/charter.html) | Latin | Interface | Bitstream Charter license |
-| [PT Serif](https://fonts.google.com/specimen/PT+Serif) | Latin | Interface | OFL 1.1 |
 | [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | Latin | Interface | OFL 1.1 |
 | [PT Sans](https://fonts.google.com/specimen/PT+Sans) | Latin | Interface | OFL 1.1 |
 | Optima | Latin | Interface | Commercial, not included |

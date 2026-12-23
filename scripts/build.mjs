@@ -51,14 +51,6 @@ const sources = [
     script: "latin",
   },
   {
-    family: "PT Serif",
-    dir: "pt-serif",
-    from: "node_modules/@fontsource/pt-serif",
-    css: ["400.css", "400-italic.css", "700.css", "700-italic.css"],
-    license: "LICENSE",
-    script: "latin",
-  },
-  {
     family: "PT Mono",
     dir: "pt-mono",
     from: "node_modules/@fontsource/pt-mono",

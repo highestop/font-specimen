@@ -24,11 +24,11 @@ System fonts are the default, so the starting look depends on your device.
 | Font | Script | Available for | License |
 | --- | --- | --- | --- |
 | [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Latin | Interface | OFL 1.1 |
-| [Charter](https://practicaltypography.com/charter.html) | Latin | Interface | Bitstream Charter license |
 | [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | Latin | Interface | OFL 1.1 |
 | [PT Sans](https://fonts.google.com/specimen/PT+Sans) | Latin | Interface | OFL 1.1 |
 | [Nunito](https://fonts.google.com/specimen/Nunito) | Latin | Interface | OFL 1.1 |
 | [Lilita One](https://fonts.google.com/specimen/Lilita+One) | Latin | Interface | OFL 1.1 |
+| Charter | Latin | Interface | Device copy, not included |
 | Optima | Latin | Interface | Commercial, not included |
 | [Source Code Pro](https://github.com/adobe-fonts/source-code-pro) | Latin | Code | OFL 1.1 |
 | [PT Mono](https://fonts.google.com/specimen/PT+Mono) | Latin | Code | OFL 1.1 |
@@ -36,7 +36,7 @@ System fonts are the default, so the starting look depends on your device.
 | [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) | Chinese | Interface | OFL 1.1 |
 | [LXGW WenKai Mono](https://github.com/lxgw/LxgwWenKai) | Chinese | Code | OFL 1.1 |
 
-Optima uses the copy that comes with macOS and iOS, and is unavailable on devices without it. BITSTREAM CHARTER is a registered trademark of Bitstream Inc.
+Charter and Optima use the copies installed on your device (such as the ones bundled with macOS and iOS) and are automatically disabled on devices without them.
 
 All other font files are served with the site. There are no analytics and no third-party requests.
 

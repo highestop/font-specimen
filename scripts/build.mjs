@@ -35,14 +35,6 @@ const sources = [
     script: "latin",
   },
   {
-    family: "Charter",
-    dir: "charter",
-    from: "vendor/charter",
-    css: ["charter.css"],
-    license: "LICENSE",
-    script: "latin",
-  },
-  {
     family: "PT Sans",
     dir: "pt-sans",
     from: "node_modules/@fontsource/pt-sans",

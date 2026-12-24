@@ -51,6 +51,22 @@ const sources = [
     script: "latin",
   },
   {
+    family: "Nunito",
+    dir: "nunito",
+    from: "node_modules/@fontsource-variable/nunito",
+    css: ["wght.css", "wght-italic.css"],
+    license: "LICENSE",
+    script: "latin",
+  },
+  {
+    family: "Lilita One",
+    dir: "lilita-one",
+    from: "node_modules/@fontsource/lilita-one",
+    css: ["400.css"],
+    license: "LICENSE",
+    script: "latin",
+  },
+  {
     family: "PT Mono",
     dir: "pt-mono",
     from: "node_modules/@fontsource/pt-mono",

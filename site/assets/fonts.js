@@ -19,6 +19,8 @@ export const catalog = {
       { id: "charter", name: "Charter", stack: '"Charter"', web: true },
       { id: "plus-jakarta-sans", name: "Plus Jakarta Sans", stack: '"Plus Jakarta Sans"', web: true },
       { id: "pt-sans", name: "PT Sans", stack: '"PT Sans"', web: true },
+      { id: "nunito", name: "Nunito", stack: '"Nunito"', web: true },
+      { id: "lilita-one", name: "Lilita One", stack: '"Lilita One"', web: true },
       { id: "optima", name: "Optima", stack: '"Optima"', installed: true },
     ],
     chinese: [

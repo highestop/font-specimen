@@ -32,8 +32,10 @@ System fonts are the default, so the starting look depends on your device.
 | Optima | Latin | Interface | Commercial, not included |
 | [Source Code Pro](https://github.com/adobe-fonts/source-code-pro) | Latin | Code | OFL 1.1 |
 | [PT Mono](https://fonts.google.com/specimen/PT+Mono) | Latin | Code | OFL 1.1 |
+| [Noto Sans SC](https://github.com/notofonts/noto-cjk) | Chinese | Interface | OFL 1.1 |
 | [Noto Serif SC](https://github.com/notofonts/noto-cjk) | Chinese | Interface | OFL 1.1 |
 | [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) | Chinese | Interface | OFL 1.1 |
+| [ZCOOL KuaiLe](https://fonts.google.com/specimen/ZCOOL+KuaiLe) | Chinese | Interface | OFL 1.1 |
 | [LXGW WenKai Mono](https://github.com/lxgw/LxgwWenKai) | Chinese | Code | OFL 1.1 |
 
 Charter and Optima use the copies installed on your device (such as the ones bundled with macOS and iOS) and are automatically disabled on devices without them.

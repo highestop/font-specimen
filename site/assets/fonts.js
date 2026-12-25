@@ -26,6 +26,12 @@ export const catalog = {
     chinese: [
       systemChinese,
       {
+        id: "noto-sans-sc",
+        name: { zh: "思源黑体", en: "Noto Sans SC" },
+        stack: '"Noto Sans SC"',
+        web: true,
+      },
+      {
         id: "noto-serif-sc",
         name: { zh: "思源宋体", en: "Noto Serif SC" },
         stack: '"Noto Serif SC"',
@@ -35,6 +41,12 @@ export const catalog = {
         id: "lxgw-wenkai",
         name: { zh: "霞鹜文楷", en: "LXGW WenKai" },
         stack: '"LXGW WenKai"',
+        web: true,
+      },
+      {
+        id: "zcool-kuaile",
+        name: { zh: "站酷快乐体", en: "ZCOOL KuaiLe" },
+        stack: '"ZCOOL KuaiLe"',
         web: true,
       },
     ],

@@ -26,10 +26,10 @@ System fonts are the default, so the starting look depends on your device.
 | [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Latin | Interface | OFL 1.1 |
 | [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | Latin | Interface | OFL 1.1 |
 | [PT Sans](https://fonts.google.com/specimen/PT+Sans) | Latin | Interface | OFL 1.1 |
-| [Nunito](https://fonts.google.com/specimen/Nunito) | Latin | Interface | OFL 1.1 |
-| [Lilita One](https://fonts.google.com/specimen/Lilita+One) | Latin | Interface | OFL 1.1 |
 | Charter | Latin | Interface | Device copy, not included |
 | Optima | Latin | Interface | Commercial, not included |
+| [Nunito](https://fonts.google.com/specimen/Nunito) | Latin | Interface | OFL 1.1 |
+| [Lilita One](https://fonts.google.com/specimen/Lilita+One) | Latin | Interface | OFL 1.1 |
 | [Source Code Pro](https://github.com/adobe-fonts/source-code-pro) | Latin | Code | OFL 1.1 |
 | [PT Mono](https://fonts.google.com/specimen/PT+Mono) | Latin | Code | OFL 1.1 |
 | [Noto Sans SC](https://github.com/notofonts/noto-cjk) | Chinese | Interface | OFL 1.1 |

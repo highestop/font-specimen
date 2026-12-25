@@ -1,4 +1,4 @@
-import { catalog } from "./fonts.js?v=923ce31691";
+import { catalog } from "./fonts.js?v=3672b8b2f6";
 
 const zh = navigator.language.toLowerCase().startsWith("zh");
 const messages = zh
@@ -20,9 +20,9 @@ const messages = zh
       body: "UI",
       code: "Code",
       "body-latin": "UI Latin",
-      "body-chinese": "UI Chinese",
+      "body-chinese": "UI 中文",
       "code-latin": "Code Latin",
-      "code-chinese": "Code Chinese",
+      "code-chinese": "Code 中文",
       size: "Size",
       missing: "This font is not installed on your device",
       loading: "Loading",
@@ -99,14 +99,14 @@ function isInstalled(font) {
   return ["monospace", "serif"].some((fallback) => width(`${font.stack}, ${fallback}`) !== width(fallback));
 }
 
-function addOption(group, font) {
+function addOption(group, container, font) {
   const option = document.createElement("label");
   const input = document.createElement("input");
   input.type = "radio";
   input.name = group.id;
   input.value = font.id;
   option.append(input, label(font));
-  group.append(option);
+  container.append(option);
   if (font.web) {
     unlockWhenLoaded(group, font, option, input);
   } else if (font.installed && !isInstalled(font)) {
@@ -139,7 +139,18 @@ function resize() {
 
 for (const group of switches) {
   document.querySelector(`#${group.id}-label`).textContent = messages[group.id];
-  for (const font of optionsFor(group)) addOption(group, font);
+  const segments = new Map();
+  for (const font of optionsFor(group)) {
+    const key = font.group ?? "";
+    if (!segments.has(key)) {
+      const segment = document.createElement("div");
+      segment.className = "segment";
+      if (key) segment.dataset.group = key;
+      group.append(segment);
+      segments.set(key, segment);
+    }
+    addOption(group, segments.get(key), font);
+  }
   // A saved web font is still loading here, and applies itself later.
   const saved = [...group.querySelectorAll("input:enabled")].find(({ value }) => value === params.get(group.id));
   apply(group, saved ? saved.value : "system");
@@ -150,8 +161,13 @@ for (const group of switches) {
   });
 }
 
-const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => moveThumb(target)));
-for (const group of switches) observer.observe(group);
+const observer = new ResizeObserver((entries) =>
+  entries.forEach(({ target }) => moveThumb(target.closest(".switch"))),
+);
+for (const group of switches) {
+  observer.observe(group);
+  for (const segment of group.querySelectorAll(".segment")) observer.observe(segment);
+}
 
 size.value = Number(params.get("size")) || DEFAULT_SIZE;
 size.addEventListener("input", resize);

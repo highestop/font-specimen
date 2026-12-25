@@ -67,6 +67,14 @@ const sources = [
     script: "latin",
   },
   {
+    family: "Noto Sans SC",
+    dir: "noto-sans-sc",
+    from: "node_modules/@fontsource-variable/noto-sans-sc",
+    css: ["wght.css"],
+    license: "LICENSE",
+    script: "cjk",
+  },
+  {
     family: "Noto Serif SC",
     dir: "noto-serif-sc",
     from: "node_modules/@fontsource-variable/noto-serif-sc",
@@ -80,6 +88,14 @@ const sources = [
     from: "node_modules/lxgw-wenkai-webfont",
     css: ["lxgwwenkai-regular.css", "lxgwwenkai-bold.css"],
     license: "OFL.txt",
+    script: "cjk",
+  },
+  {
+    family: "ZCOOL KuaiLe",
+    dir: "zcool-kuaile",
+    from: "node_modules/@fontsource/zcool-kuaile",
+    css: ["400.css"],
+    license: "LICENSE",
     script: "cjk",
   },
   {

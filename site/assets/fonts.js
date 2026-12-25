@@ -1,6 +1,7 @@
 // Font catalog. System entries come first and are the defaults.
 // `stack` is a CSS font-family list; web fonts are declared in ../fonts/fonts.css.
 // `installed` fonts cannot be hosted, so they are offered only on devices that have them.
+// `group` splits options into separate visual boxes within the same single-choice switch.
 // Code fonts must be monospaced, including the Chinese ones.
 const system = { zh: "系统", en: "System" };
 
@@ -18,10 +19,10 @@ export const catalog = {
       { id: "source-serif-4", name: "Source Serif 4", stack: '"Source Serif 4"', web: true },
       { id: "plus-jakarta-sans", name: "Plus Jakarta Sans", stack: '"Plus Jakarta Sans"', web: true },
       { id: "pt-sans", name: "PT Sans", stack: '"PT Sans"', web: true },
-      { id: "nunito", name: "Nunito", stack: '"Nunito"', web: true },
-      { id: "lilita-one", name: "Lilita One", stack: '"Lilita One"', web: true },
       { id: "charter", name: "Charter", stack: '"Charter"', installed: true },
       { id: "optima", name: "Optima", stack: '"Optima"', installed: true },
+      { id: "nunito", name: "Nunito", stack: '"Nunito"', web: true, group: "playful" },
+      { id: "lilita-one", name: "Lilita One", stack: '"Lilita One"', web: true, group: "playful" },
     ],
     chinese: [
       systemChinese,
@@ -48,6 +49,7 @@ export const catalog = {
         name: { zh: "站酷快乐体", en: "ZCOOL KuaiLe" },
         stack: '"ZCOOL KuaiLe"',
         web: true,
+        group: "playful",
       },
     ],
   },

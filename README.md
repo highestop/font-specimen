@@ -2,41 +2,43 @@
 
 # Font Specimen
 
-Preview Latin and Chinese typefaces together in separate proportional UI and monospaced code scenes.
+Inspect every registered font’s license, file size, and supported dimensions, mix Latin and Chinese across 4 independent dimensions, and preview UI and Code side by side.
 
 **[Open Font Specimen](https://highestop.github.io/font-specimen/)**
 
-![Font Specimen unified preview card](./docs/preview.png)
+![Font Specimen with catalog overview, 4-dimension pickers, and side-by-side UI and Code preview](./docs/preview.png)
 
 ## What You Can Do
 
-- **Separate UI and Code scenes**: switch cleanly between proportional interface typography (`content/body.md`) and monospaced code (`content/code.md`).
-- **Mix Latin and Chinese freely**: pick any Latin font and any Chinese font independently inside the unified preview card, including cross-pairing Latin monospace fonts with bilingual CJK monospace fonts.
-- **Check real monospace alignment**: the code scene measures the live CJK-to-Latin width ratio (`2.00:1` for strict 2:1 pairs such as `Maple Mono CN`, `Noto Sans Mono CJK SC`, `LXGW WenKai Mono`, or `PT Mono + Maple Mono CN`).
+- **Browse the font inventory**: see every registered typeface at the top with its name, supported dimensions (`UI En`, `UI Zh`, `Code En`, `Code Zh`), license / public & commercial usability, and real measured font size.
+- **Pick across 4 independent dimensions**: each font automatically appears in every dimension it supports (`UI Latin`, `UI 中文`, `Code Latin`, `Code 中文`), with bilingual fonts cleanly cross-pairable on both Latin and Chinese sides.
+- **Compare UI and Code side by side**: proportional UI typography (`content/body.md`) on the left and syntax-highlighted monospace code (`content/code.md`) on the right, with live CJK:Latin alignment measurement.
 - **Resize and switch theme**: adjust base size (`14px`–`20px`) and switch System / Light / Dark appearance; selections persist in the URL.
 
 The interface follows your browser language and defaults to your system’s light or dark appearance.
 
 ## Fonts
 
-System fonts are the default, so the starting look depends on your device.
+System fonts are the default in all four dimensions.
 
-| Font | Script | Available for | License |
-| --- | --- | --- | --- |
-| [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Latin | UI | OFL 1.1 |
-| [PT Sans](https://fonts.google.com/specimen/PT+Sans) | Latin | UI | OFL 1.1 |
-| Charter | Latin | UI | Device copy, not hosted |
-| Optima | Latin | UI | Commercial, not hosted |
-| [Noto Sans SC](https://github.com/notofonts/noto-cjk) | Chinese | UI | OFL 1.1 |
-| [Noto Serif SC](https://github.com/notofonts/noto-cjk) | Chinese | UI | OFL 1.1 |
-| [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) | Chinese | UI | OFL 1.1 |
-| [Source Code Pro](https://github.com/adobe-fonts/source-code-pro) | Latin | Code | OFL 1.1 |
-| [PT Mono](https://fonts.google.com/specimen/PT+Mono) | Latin | Code | OFL 1.1 |
-| [LXGW WenKai Mono](https://github.com/lxgw/LxgwWenKai) | Bilingual 2:1 | Code | OFL 1.1 |
-| [Noto Sans Mono CJK SC](https://github.com/notofonts/noto-cjk) | Bilingual 2:1 | Code | OFL 1.1 |
-| [Maple Mono CN](https://github.com/subframe7536/maple-font) | Bilingual 2:1 | Code | OFL 1.1 |
+| Font | Dimensions | License & Redistribution |
+| --- | --- | --- |
+| [Source Serif 4](https://github.com/adobe-fonts/source-serif) | UI Latin | OFL 1.1 (Public & Commercial) |
+| [PT Sans](https://fonts.google.com/specimen/PT+Sans) | UI Latin | OFL 1.1 (Public & Commercial) |
+| Charter | UI Latin | Device copy (Not redistributable) |
+| Optima | UI Latin | Commercial (Not redistributable) |
+| Chalkboard | UI Latin | Apple system (Not redistributable) |
+| Avenir Next | UI Latin | Commercial (Not redistributable) |
+| [Noto Sans SC](https://github.com/notofonts/noto-cjk) | UI Latin, UI 中文 | OFL 1.1 (Public & Commercial) |
+| [Noto Serif SC](https://github.com/notofonts/noto-cjk) | UI Latin, UI 中文 | OFL 1.1 (Public & Commercial) |
+| [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) | UI Latin, UI 中文 | OFL 1.1 (Public & Commercial) |
+| [Source Code Pro](https://github.com/adobe-fonts/source-code-pro) | Code Latin | OFL 1.1 (Public & Commercial) |
+| [PT Mono](https://fonts.google.com/specimen/PT+Mono) | Code Latin | OFL 1.1 (Public & Commercial) |
+| [LXGW WenKai Mono](https://github.com/lxgw/LxgwWenKai) | Code Latin, Code 中文 | OFL 1.1 (Public & Commercial) |
+| [Noto Sans Mono CJK SC](https://github.com/notofonts/noto-cjk) | Code Latin, Code 中文 | OFL 1.1 (Public & Commercial) |
+| [Maple Mono CN](https://github.com/subframe7536/maple-font) | Code Latin, Code 中文 | OFL 1.1 (Public & Commercial) |
 
-Charter and Optima use local copies installed on your device (such as the ones bundled with macOS and iOS). Selecting either font shows an info tooltip explaining why it cannot be hosted directly and displays a warning banner when the font is not installed on the current device.
+Charter, Optima, Chalkboard, and Avenir Next use local copies installed on your device (such as the ones bundled with macOS and iOS). Each includes an info tooltip explaining why it cannot be hosted directly and displays a warning banner when selected on a device without it.
 
 All other font files are served with the site. There are no analytics and no third-party requests.
 
@@ -51,7 +53,7 @@ Then open `http://127.0.0.1:4173`. This needs Python 3, but no install step.
 To add a font or edit the sample:
 
 1. Install the font’s npm package, or put its files and license in `vendor/`, then add it to `sources` in `scripts/build.mjs`.
-2. List it in `site/assets/fonts.js`.
+2. Add the font entry with its supported `dimensions` in `site/assets/fonts.js`.
 3. Edit `content/body.md` or `content/code.md` if you want different sample text.
 4. Run `npm ci` and `npm run build`, then commit the updated `site/`.
 

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Preview Latin and Chinese typefaces together in separate proportional UI and monospaced code scenes.">
+  <meta name="description" content="Font library overview with license and size details, 4-dimension independent pickers, and side-by-side UI and Code preview.">
   <title>Font Specimen</title>
   <link rel="icon" href="./assets/icon.svg?v=3d7c70f42c" type="image/svg+xml">
-  <link rel="stylesheet" href="./fonts/fonts.css?v=91bbbe5cf7">
-  <link rel="stylesheet" href="./assets/style.css?v=a1c39f51b9">
-  <script type="module" src="./assets/app.js?v=e18393e8e2"></script>
+  <link rel="stylesheet" href="./fonts/fonts.css?v=dad564bdc1">
+  <link rel="stylesheet" href="./assets/style.css?v=07dd09afd8">
+  <script type="module" src="./assets/app.js?v=5ffddf1832"></script>
 </head>
 <body>
   <div class="page">
@@ -21,55 +21,65 @@
           <p id="page-subtitle" class="subtitle"></p>
         </div>
       </div>
-      <a class="gh-link" href="https://github.com/highestop/font-specimen" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </header>
 
-    <div class="toolbar" role="toolbar" aria-label="Controls">
-      <div id="scene-switch" class="segmented" role="group" aria-label="Scene"></div>
-      <div class="toolbar-right">
+      <div class="head-controls">
         <div id="size-switch" class="segmented" role="group" aria-label="Size"></div>
         <div id="theme-switch" class="segmented" role="group" aria-label="Theme"></div>
+        <a class="gh-link" href="https://github.com/highestop/font-specimen" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-    </div>
+    </header>
 
     <p id="status" class="status" role="status"></p>
 
-    <main>
-      <section id="preview-card" class="card preview-card" aria-label="Font preview">
+    <!-- 1. Library inventory: name, dimensions, license (public/commercial), file size -->
+    <section id="library-panel" class="card library-panel" aria-labelledby="library-title">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <h2 id="library-title" class="card-name"></h2>
+          <span id="library-count" class="badge"></span>
+        </div>
+        <button id="library-toggle" class="ghost-btn" type="button" aria-expanded="true"></button>
+      </div>
+      <div id="library-body" class="library-grid"></div>
+    </section>
+
+    <!-- 2. Four independent dimension pickers aligned above UI (left) and Code (right) -->
+    <section class="card selector-panel" aria-label="Font selectors">
+      <div class="selector-col">
+        <div class="picker-row">
+          <span id="label-ui-latin" class="picker-label"></span>
+          <div id="picker-ui-latin" class="segmented" role="group" aria-labelledby="label-ui-latin"></div>
+        </div>
+        <div class="picker-row">
+          <span id="label-ui-zh" class="picker-label"></span>
+          <div id="picker-ui-zh" class="segmented" role="group" aria-labelledby="label-ui-zh"></div>
+        </div>
+      </div>
+      <div class="selector-col selector-col-code">
+        <div class="picker-row">
+          <span id="label-code-latin" class="picker-label"></span>
+          <div id="picker-code-latin" class="segmented" role="group" aria-labelledby="label-code-latin"></div>
+        </div>
+        <div class="picker-row">
+          <span id="label-code-zh" class="picker-label"></span>
+          <div id="picker-code-zh" class="segmented" role="group" aria-labelledby="label-code-zh"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Side-by-side preview: left UI, right Code -->
+    <main class="split-preview">
+      <section id="ui-card" class="card preview-pane" data-scene="ui" aria-labelledby="ui-pane-title">
         <div class="card-head">
           <div class="card-title-wrap">
-            <h2 id="preview-title" class="card-name"></h2>
-            <span id="preview-pair" class="pair-pill"></span>
+            <h2 id="ui-pane-title" class="card-name"></h2>
+            <span id="ui-pair" class="pair-pill"></span>
           </div>
-          <div id="preview-badges" class="badges"></div>
+          <div id="ui-badges" class="badges"></div>
         </div>
-
-        <div class="picker-panel">
-          <div class="picker-row">
-            <span id="latin-picker-label" class="picker-label"></span>
-            <div id="latin-picker" class="picker-groups" role="group" aria-labelledby="latin-picker-label"></div>
-          </div>
-          <div class="picker-row">
-            <span id="chinese-picker-label" class="picker-label"></span>
-            <div id="chinese-picker" class="picker-groups" role="group" aria-labelledby="chinese-picker-label"></div>
-          </div>
-        </div>
-
-        <div id="preview-warning" class="card-warning" role="alert" hidden></div>
-
+        <div id="ui-warning" class="card-warning" role="alert" hidden></div>
         <div class="specimen-wrap">
-          <article id="preview-specimen" class="specimen" lang="zh-CN"></article>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span id="footer-note"></span>
-      <a href="https://github.com/highestop/font-specimen" target="_blank" rel="noopener noreferrer">highestop/font-specimen</a>
-    </footer>
-  </div>
-
-  <template id="body-specimen">
+          <article id="ui-specimen" class="specimen" lang="zh-CN">
 <!-- body:start -->
 <h1>字体的声音 The Voice of Type</h1>
 <p>好的字体不会抢走文字的注意力。<strong>粗体用来强调</strong>，<em>斜体表示语气</em>，<s>删掉的内容</s> 会留下痕迹，<a href="#">链接 a link</a> 也要一眼认出。</p>
@@ -87,9 +97,20 @@
 Good typography is felt before it is noticed.</p>
 </blockquote>
 <!-- body:end -->
-  </template>
+          </article>
+        </div>
+      </section>
 
-  <template id="code-specimen">
+      <section id="code-card" class="card preview-pane" data-scene="code" aria-labelledby="code-pane-title">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h2 id="code-pane-title" class="card-name"></h2>
+            <span id="code-pair" class="pair-pill"></span>
+          </div>
+          <div id="code-badges" class="badges"></div>
+        </div>
+        <div class="specimen-wrap">
+          <article id="code-specimen" class="specimen" lang="zh-CN">
 <!-- code:start -->
 <pre><code class="language-ts"><span class="hljs-comment">// 根据基础字号计算标题大小</span>
 <span class="hljs-keyword">type</span> <span class="hljs-title class_">Level</span> = <span class="hljs-number">1</span> | <span class="hljs-number">2</span> | <span class="hljs-number">3</span>;
@@ -112,7 +133,16 @@ Good typography is felt before it is noticed.</p>
 +----------+----------+----------+
 </code></pre>
 <!-- code:end -->
-  </template>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-note"></span>
+      <a href="https://github.com/highestop/font-specimen" target="_blank" rel="noopener noreferrer">highestop/font-specimen</a>
+    </footer>
+  </div>
 
   <div id="measure-box" class="measure-box" aria-hidden="true"></div>
 </body>

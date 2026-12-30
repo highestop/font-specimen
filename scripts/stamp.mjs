@@ -22,8 +22,8 @@ async function stamp(file, assets) {
   await writeFile(url, result);
 }
 
-// The script goes first, because its own hash depends on the import inside it.
-await stamp("assets/app.js", ["./fonts.js"]);
+// Leaf scripts go first, because parent hashes depend on the imports inside them.
+await stamp("assets/app.js", ["./fonts.js", "./font-sizes.js"]);
 await stamp("index.html", [
   "./assets/icon.svg",
   "./fonts/fonts.css",

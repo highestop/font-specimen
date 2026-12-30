@@ -1,5 +1,6 @@
-// Copies web fonts from npm and vendor/ and renders content/body.md and content/code.md into site/index.html.
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+// Copies web fonts from npm and vendor/, writes measured byte sizes to site/assets/font-sizes.js,
+// and renders content/body.md and content/code.md into site/index.html.
+import { cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import hljs from "highlight.js";
@@ -8,9 +9,10 @@ import MarkdownIt from "markdown-it";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const fontsDir = path.join(root, "site/fonts");
 
-// `family` must match the family used in site/assets/fonts.js.
+// `id` and `family` must match site/assets/fonts.js.
 const sources = [
   {
+    id: "source-serif-4",
     family: "Source Serif 4",
     dir: "source-serif-4",
     from: "node_modules/@fontsource-variable/source-serif-4",
@@ -19,6 +21,7 @@ const sources = [
     script: "latin",
   },
   {
+    id: "source-code-pro",
     family: "Source Code Pro",
     dir: "source-code-pro",
     from: "node_modules/@fontsource-variable/source-code-pro",
@@ -27,6 +30,7 @@ const sources = [
     script: "latin",
   },
   {
+    id: "pt-sans",
     family: "PT Sans",
     dir: "pt-sans",
     from: "node_modules/@fontsource/pt-sans",
@@ -35,6 +39,7 @@ const sources = [
     script: "latin",
   },
   {
+    id: "pt-mono",
     family: "PT Mono",
     dir: "pt-mono",
     from: "node_modules/@fontsource/pt-mono",
@@ -43,6 +48,7 @@ const sources = [
     script: "latin",
   },
   {
+    id: "noto-sans-sc",
     family: "Noto Sans SC",
     dir: "noto-sans-sc",
     from: "node_modules/@fontsource-variable/noto-sans-sc",
@@ -51,6 +57,7 @@ const sources = [
     script: "bilingual",
   },
   {
+    id: "noto-serif-sc",
     family: "Noto Serif SC",
     dir: "noto-serif-sc",
     from: "node_modules/@fontsource-variable/noto-serif-sc",
@@ -59,6 +66,7 @@ const sources = [
     script: "bilingual",
   },
   {
+    id: "lxgw-wenkai",
     family: "LXGW WenKai",
     dir: "lxgw-wenkai",
     from: "node_modules/lxgw-wenkai-webfont",
@@ -67,36 +75,36 @@ const sources = [
     script: "bilingual",
   },
   {
+    id: "lxgw-wenkai-mono",
     family: "LXGW WenKai Mono",
     dir: "lxgw-wenkai-mono",
     from: "node_modules/lxgw-wenkai-webfont",
     css: ["lxgwwenkaimono-regular.css", "lxgwwenkaimono-bold.css"],
     license: "OFL.txt",
     script: "bilingual",
-    latinAlias: true,
   },
   {
+    id: "noto-sans-mono-cjk-sc",
     family: "Noto Sans Mono CJK SC",
     dir: "noto-sans-mono-cjk-sc",
     from: "vendor/noto-sans-mono-cjk-sc",
     css: ["400.css", "700.css"],
     license: "LICENSE.txt",
     script: "bilingual",
-    latinAlias: true,
   },
   {
+    id: "maple-mono-cn",
     family: "Maple Mono CN",
     dir: "maple-mono-cn",
     from: "vendor/maple-mono-cn",
     css: ["400.css", "400-italic.css", "700.css"],
     license: "LICENSE.txt",
     script: "bilingual",
-    latinAlias: true,
   },
 ];
 
-// CJK and full-width punctuation ranges used to split bilingual fonts into
-// CJK-only and Latin-only aliases for arbitrary cross-pairing without extra files.
+// CJK and full-width punctuation ranges used to emit CJK-only and Latin-only aliases
+// for every bilingual font so any Latin + Chinese pair can be mixed cleanly.
 const CJK = [
   [0x2e80, 0x303f],
   [0x3040, 0x312f],
@@ -161,12 +169,18 @@ function faceRule(family, style, weight, src, range) {
 async function vendorFonts() {
   await rm(fontsDir, { recursive: true, force: true });
   const faces = [];
+  const fontSizes = {};
+
   for (const source of sources) {
     const from = path.join(root, source.from);
     const to = path.join(fontsDir, source.dir);
     await mkdir(to, { recursive: true });
     await cp(path.join(from, source.license), path.join(to, "LICENSE.txt"));
+
+    const copiedFiles = new Set();
+    let totalBytes = 0;
     let count = 0;
+
     for (const file of source.css) {
       const css = await readFile(path.join(from, file), "utf8");
       for (const [block] of css.matchAll(/@font-face\s*\{[^}]*\}/g)) {
@@ -177,7 +191,15 @@ async function vendorFonts() {
         const range = read("unicode-range");
         if (!range) continue;
 
-        await cp(path.join(from, "files", url), path.join(to, url));
+        const srcPath = path.join(from, "files", url);
+        const dstPath = path.join(to, url);
+        if (!copiedFiles.has(url)) {
+          await cp(srcPath, dstPath);
+          const info = await stat(dstPath);
+          totalBytes += info.size;
+          copiedFiles.add(url);
+        }
+
         const style = read("font-style");
         const weight = read("font-weight");
         const src = `./${source.dir}/${url}`;
@@ -189,21 +211,26 @@ async function vendorFonts() {
           if (cjkRange) {
             faces.push(faceRule(`${source.family} CJK`, style, weight, src, cjkRange));
           }
-          if (source.latinAlias) {
-            const latinRange = excludeCjk(range);
-            if (latinRange) {
-              faces.push(faceRule(`${source.family} Latin`, style, weight, src, latinRange));
-            }
+          const latinRange = excludeCjk(range);
+          if (latinRange) {
+            faces.push(faceRule(`${source.family} Latin`, style, weight, src, latinRange));
           }
         }
 
         count += 1;
       }
     }
+
     if (!count) throw new Error(`No font files found for ${source.family}`);
-    console.log(`${source.family}: ${count} files`);
+    fontSizes[source.id] = { bytes: totalBytes, files: copiedFiles.size };
+    console.log(`${source.family}: ${copiedFiles.size} files (${Math.round(totalBytes / 1024)} KB)`);
   }
+
   await writeFile(path.join(fontsDir, "fonts.css"), `${faces.join("\n")}\n`);
+  await writeFile(
+    path.join(root, "site/assets/font-sizes.js"),
+    `// Generated by scripts/build.mjs. Do not edit by hand.\nexport const fontSizes = ${JSON.stringify(fontSizes, null, 2)};\n`,
+  );
 }
 
 async function renderSpecimens() {

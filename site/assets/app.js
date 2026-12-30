@@ -1,4 +1,4 @@
-import { SYSTEM_CHINESE, SYSTEM_CODE_LATIN, SYSTEM_UI_LATIN, scenes } from "./fonts.js?v=c23f312d2d";
+import { SYSTEM_CHINESE, SYSTEM_CODE_LATIN, SYSTEM_UI_LATIN, scenes } from "./fonts.js?v=8c2d46054c";
 
 const zh = navigator.language.toLowerCase().startsWith("zh");
 const copy = zh

@@ -24,16 +24,12 @@ System fonts are the default, so the starting look depends on your device.
 | Font | Script | Available for | License |
 | --- | --- | --- | --- |
 | [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Latin | UI | OFL 1.1 |
-| [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | Latin | UI | OFL 1.1 |
 | [PT Sans](https://fonts.google.com/specimen/PT+Sans) | Latin | UI | OFL 1.1 |
 | Charter | Latin | UI | Device copy, not hosted |
 | Optima | Latin | UI | Commercial, not hosted |
-| [Nunito](https://fonts.google.com/specimen/Nunito) | Latin (Playful) | UI | OFL 1.1 |
-| [Lilita One](https://fonts.google.com/specimen/Lilita+One) | Latin (Playful) | UI | OFL 1.1 |
 | [Noto Sans SC](https://github.com/notofonts/noto-cjk) | Chinese | UI | OFL 1.1 |
 | [Noto Serif SC](https://github.com/notofonts/noto-cjk) | Chinese | UI | OFL 1.1 |
 | [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) | Chinese | UI | OFL 1.1 |
-| [ZCOOL KuaiLe](https://fonts.google.com/specimen/ZCOOL+KuaiLe) | Chinese (Playful) | UI | OFL 1.1 |
 | [Source Code Pro](https://github.com/adobe-fonts/source-code-pro) | Latin | Code | OFL 1.1 |
 | [PT Mono](https://fonts.google.com/specimen/PT+Mono) | Latin | Code | OFL 1.1 |
 | [LXGW WenKai Mono](https://github.com/lxgw/LxgwWenKai) | Bilingual 2:1 | Code | OFL 1.1 |

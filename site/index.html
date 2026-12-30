@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Preview Latin, Chinese and bilingual monospace typefaces side by side in uniform cards.">
+  <meta name="description" content="Preview Latin and Chinese typefaces together in separate proportional UI and monospaced code scenes.">
   <title>Font Specimen</title>
   <link rel="icon" href="./assets/icon.svg?v=3d7c70f42c" type="image/svg+xml">
-  <link rel="stylesheet" href="./fonts/fonts.css?v=1d8e6c2369">
-  <link rel="stylesheet" href="./assets/style.css?v=6dbbe3200a">
-  <script type="module" src="./assets/app.js?v=aad2621e25"></script>
+  <link rel="stylesheet" href="./fonts/fonts.css?v=f79adcee0f">
+  <link rel="stylesheet" href="./assets/style.css?v=1d57a580b6">
+  <script type="module" src="./assets/app.js?v=f0c713cb73"></script>
 </head>
 <body>
   <div class="page">
@@ -25,8 +25,7 @@
     </header>
 
     <div class="toolbar" role="toolbar" aria-label="Controls">
-      <div id="category-switch" class="segmented" role="group" aria-label="Category"></div>
-
+      <div id="scene-switch" class="segmented" role="group" aria-label="Scene"></div>
       <div class="toolbar-right">
         <div id="size-switch" class="segmented" role="group" aria-label="Size"></div>
         <div id="theme-switch" class="segmented" role="group" aria-label="Theme"></div>
@@ -35,7 +34,34 @@
 
     <p id="status" class="status" role="status"></p>
 
-    <main id="gallery" class="gallery"></main>
+    <main>
+      <section id="preview-card" class="card preview-card" aria-label="Font preview">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <h2 id="preview-title" class="card-name"></h2>
+            <span id="preview-pair" class="pair-pill"></span>
+          </div>
+          <div id="preview-badges" class="badges"></div>
+        </div>
+
+        <div class="picker-panel">
+          <div class="picker-row">
+            <span id="latin-picker-label" class="picker-label"></span>
+            <div id="latin-picker" class="picker-groups" role="group" aria-labelledby="latin-picker-label"></div>
+          </div>
+          <div class="picker-row">
+            <span id="chinese-picker-label" class="picker-label"></span>
+            <div id="chinese-picker" class="picker-groups" role="group" aria-labelledby="chinese-picker-label"></div>
+          </div>
+        </div>
+
+        <div id="preview-warning" class="card-warning" role="alert" hidden></div>
+
+        <div class="specimen-wrap">
+          <article id="preview-specimen" class="specimen" lang="zh-CN"></article>
+        </div>
+      </section>
+    </main>
 
     <footer class="footer">
       <span id="footer-note"></span>
@@ -43,16 +69,49 @@
     </footer>
   </div>
 
-  <template id="specimen-template">
-<!-- specimen:start -->
-<h3>字体的声音 The Voice of Type · 2026</h3>
-<p>好的字体不会抢走注意力。<strong>粗体强调</strong>，<em>斜体语气</em>，99.5%，“引号”、《书名》、一二人口、鹰赢囊麟。</p>
-<p>The quick brown fox jumps over the lazy dog. <code>0O 1lI {} [] () =&gt; !==</code></p>
-<pre><code class="language-text">| 字体名称     | 比例 | 字符辨识  |
-| ABCDEFGHIJKL | 2:1  | 0O 1lI =&gt; |
-| 中文等宽对齐 | 2:1  | {} [] ()  |
+  <template id="body-specimen">
+<!-- body:start -->
+<h1>字体的声音 The Voice of Type</h1>
+<p>好的字体不会抢走文字的注意力。<strong>粗体用来强调</strong>，<em>斜体表示语气</em>，<s>删掉的内容</s> 会留下痕迹，<a href="#">链接 a link</a> 也要一眼认出。</p>
+<h2>中英混排 Mixed Script</h2>
+<p>中文与 English 混排时，看数字 2026、99.5% 和 $1,280 是否落在同一条基线上，再看“引号”、《书名》和（括号）。</p>
+<p>The quick brown fox jumps over the lazy dog. Look closely at <em>a</em>, <em>g</em>, <em>Q</em> and <em>&amp;</em>.</p>
+<h3>疏密之间 Rhythm</h3>
+<ul>
+<li>笔画少的字看留白：一、二、人、口</li>
+<li>笔画多的字看清晰度：鹰、赢、囊、麟</li>
+<li>Pairs worth checking: AV, To, fi, ffl</li>
+</ul>
+<blockquote>
+<p>排版的目的，是让文字更容易被读完。
+Good typography is felt before it is noticed.</p>
+</blockquote>
+<!-- body:end -->
+  </template>
+
+  <template id="code-specimen">
+<!-- code:start -->
+<pre><code class="language-ts"><span class="hljs-comment">// 根据基础字号计算标题大小</span>
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Level</span> = <span class="hljs-number">1</span> | <span class="hljs-number">2</span> | <span class="hljs-number">3</span>;
+<span class="hljs-keyword">const</span> scale = { <span class="hljs-number">1</span>: <span class="hljs-number">2</span>, <span class="hljs-number">2</span>: <span class="hljs-number">1.5</span>, <span class="hljs-number">3</span>: <span class="hljs-number">1.2</span> };
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">size</span>(<span class="hljs-params"><span class="hljs-attr">base</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">level</span>: <span class="hljs-title class_">Level</span></span>) {
+  <span class="hljs-keyword">if</span> (base &lt;= <span class="hljs-number">0</span>) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;字号必须大于 0&quot;</span>);
+  }
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${base * scale[level]}</span>px`</span>; <span class="hljs-comment">// 例如 &quot;32px&quot;</span>
+}
+
+<span class="hljs-comment">// 容易混淆的字符 0O 1lI| `&#x27;&quot; {}[]() =&gt; !==</span>
 </code></pre>
-<!-- specimen:end -->
+<pre><code class="language-text">+----------+----------+----------+
+| 字体     | Latin    | 中文     |
++----------+----------+----------+
+| 一个汉字 | 12345678 | 四个汉字 |
+| 占两格   | abcdefgh | 对得齐吗 |
++----------+----------+----------+
+</code></pre>
+<!-- code:end -->
   </template>
 
   <div id="measure-box" class="measure-box" aria-hidden="true"></div>

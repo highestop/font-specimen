@@ -1,31 +1,39 @@
-import { categories, fonts } from "./fonts.js?v=adb8d718ee";
+import { SYSTEM_CHINESE, SYSTEM_CODE_LATIN, SYSTEM_UI_LATIN, scenes } from "./fonts.js?v=c23f312d2d";
 
 const zh = navigator.language.toLowerCase().startsWith("zh");
 const copy = zh
   ? {
       title: "字体样张",
-      subtitle: "同一份精简样张，直接对比所有界面与代码字体效果",
+      subtitle: "界面（非等宽）与代码（等宽）分开预览，自由搭配中英文字体",
       footer: "所有开源字体均与协议文件一同本地托管，无第三方请求与统计。",
-      playful: "趣味",
+      sceneTitle: { ui: "界面样张", code: "代码样张" },
+      latinLabel: "英文",
+      chineseLabel: "中文",
+      nativeBadge: "原配",
       loading: "加载中…",
       failed: "部分字体加载失败，请刷新页面重试。",
       notInstalledBadge: "未安装",
+      notInstalledOptTitle: (name) => `此设备未安装 ${name}，点击查看原因`,
       notInstalledWarning: (name) =>
-        `当前设备未安装 ${name}，无法显示真实字形，下方预览已回退为系统默认字体。`,
+        `当前设备未安装 ${name}，无法显示真实字形，下方英文预览已回退为系统默认字体。`,
       ratioLabel: (r) => `实测 ${r}:1`,
       infoAria: (name) => `为什么 ${name} 不能直接托管`,
       theme: { system: "跟随系统", light: "浅色", dark: "深色" },
     }
   : {
       title: "Font Specimen",
-      subtitle: "Every interface and code typeface previewed side by side with identical text",
+      subtitle: "Separate UI (proportional) and Code (monospace) previews with independent Latin and Chinese pickers",
       footer: "All open-source fonts are self-hosted with their licenses. No third-party requests or analytics.",
-      playful: "Playful",
+      sceneTitle: { ui: "UI Specimen", code: "Code Specimen" },
+      latinLabel: "Latin",
+      chineseLabel: "中文",
+      nativeBadge: "Native",
       loading: "Loading…",
       failed: "Some web fonts failed to load. Reload the page to try again.",
       notInstalledBadge: "Not installed",
+      notInstalledOptTitle: (name) => `${name} is not installed on this device (click for details)`,
       notInstalledWarning: (name) =>
-        `${name} is not installed on this device. The preview below has fallen back to the system font.`,
+        `${name} is not installed on this device. Latin text below has fallen back to the system font.`,
       ratioLabel: (r) => `Measured ${r}:1`,
       infoAria: (name) => `Why ${name} uses a device copy`,
       theme: { system: "System", light: "Light", dark: "Dark" },
@@ -56,35 +64,33 @@ const WARN_ICON =
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
 const t = (v) => (typeof v === "string" ? v : v[zh ? "zh" : "en"]);
+const shortLabel = (font) => t(font.short ?? font.name);
 
 root.lang = zh ? "zh-CN" : "en";
 document.title = copy.title;
 document.getElementById("page-title").textContent = copy.title;
 document.getElementById("page-subtitle").textContent = copy.subtitle;
 document.getElementById("footer-note").textContent = copy.footer;
+document.getElementById("latin-picker-label").textContent = copy.latinLabel;
+document.getElementById("chinese-picker-label").textContent = copy.chineseLabel;
 
-const categorySwitch = document.getElementById("category-switch");
+const sceneSwitch = document.getElementById("scene-switch");
 const sizeSwitch = document.getElementById("size-switch");
 const themeSwitch = document.getElementById("theme-switch");
-const gallery = document.getElementById("gallery");
+const previewCard = document.getElementById("preview-card");
+const previewTitle = document.getElementById("preview-title");
+const previewPair = document.getElementById("preview-pair");
+const previewBadges = document.getElementById("preview-badges");
+const previewWarning = document.getElementById("preview-warning");
+const previewSpecimen = document.getElementById("preview-specimen");
+const latinPicker = document.getElementById("latin-picker");
+const chinesePicker = document.getElementById("chinese-picker");
 const statusEl = document.getElementById("status");
-const specimenTemplate = document.getElementById("specimen-template");
+const bodyTemplate = document.getElementById("body-specimen");
+const codeTemplate = document.getElementById("code-specimen");
 const measureBox = document.getElementById("measure-box");
 
-const state = {
-  cat: categories.some((c) => c.id === params.get("cat")) ? params.get("cat") : "all",
-  size: SIZES.includes(Number(params.get("size"))) ? Number(params.get("size")) : DEFAULT_SIZE,
-  theme: THEMES.some((th) => th.id === params.get("theme")) ? params.get("theme") : "system",
-};
-
-function saveParam(key, value, fallback) {
-  if (String(value) === String(fallback)) params.delete(key);
-  else params.set(key, String(value));
-  const query = params.toString();
-  history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
-}
-
-// Detect whether a device-only font (Charter / Optima) is actually installed locally.
+// Detect device-installed fonts (Charter / Optima).
 function isInstalled(family) {
   const ctx = document.createElement("canvas").getContext("2d");
   const measure = (stack) => {
@@ -96,9 +102,69 @@ function isInstalled(family) {
   );
 }
 
-const installedState = new Map();
-for (const font of fonts) {
-  if (font.installed) installedState.set(font.id, isInstalled(font.family));
+const installedMap = new Map();
+for (const scene of Object.values(scenes)) {
+  for (const font of [...scene.latin, ...scene.chinese]) {
+    if (font.installed) installedMap.set(font.id, isInstalled(font.family));
+  }
+}
+
+const sceneSelection = {
+  ui: { latin: "system", chinese: "system" },
+  code: { latin: "system", chinese: "system" },
+};
+
+const state = {
+  scene: params.get("scene") === "code" ? "code" : "ui",
+  size: SIZES.includes(Number(params.get("size"))) ? Number(params.get("size")) : DEFAULT_SIZE,
+  theme: THEMES.some((th) => th.id === params.get("theme")) ? params.get("theme") : "system",
+};
+
+function currentCfg() {
+  return scenes[state.scene];
+}
+
+function currentSel() {
+  return sceneSelection[state.scene];
+}
+
+// Restore URL parameters for active scene.
+{
+  const cfg = currentCfg();
+  const sel = currentSel();
+  const lat = params.get("latin");
+  const zhf = params.get("zh");
+  if (cfg.latin.some((f) => f.id === lat)) sel.latin = lat;
+  if (cfg.chinese.some((f) => f.id === zhf)) sel.chinese = zhf;
+}
+
+function syncUrl() {
+  const sel = currentSel();
+  const setOrDel = (k, v, def) => {
+    if (String(v) === String(def)) params.delete(k);
+    else params.set(k, String(v));
+  };
+  setOrDel("scene", state.scene, "ui");
+  setOrDel("latin", sel.latin, "system");
+  setOrDel("zh", sel.chinese, "system");
+  setOrDel("size", state.size, DEFAULT_SIZE);
+  setOrDel("theme", state.theme, "system");
+  const q = params.toString();
+  history.replaceState(null, "", `${location.pathname}${q ? `?${q}` : ""}${location.hash}`);
+}
+
+function buildFontStack(sceneCfg, latFont, zhFont) {
+  const generic = sceneCfg.generic;
+  const sysLatin = sceneCfg.id === "code" ? SYSTEM_CODE_LATIN : SYSTEM_UI_LATIN;
+
+  if (latFont.id === zhFont.id && latFont.nativeStack) {
+    return `${latFont.nativeStack}, ${generic}`;
+  }
+  const latStack = latFont.system ? sysLatin : latFont.stack;
+  if (zhFont.system) {
+    return `${latStack}, ${SYSTEM_CHINESE}, ${generic}`;
+  }
+  return `${zhFont.cjkStack}, ${latStack}, ${SYSTEM_CHINESE}, ${generic}`;
 }
 
 function measureCjkRatio(stack) {
@@ -110,79 +176,104 @@ function measureCjkRatio(stack) {
   return enW ? cnW / enW : null;
 }
 
-function updateMonoRatios() {
-  for (const font of fonts) {
-    if (!font.mono) continue;
-    const badge = document.getElementById(`ratio-${font.id}`);
-    if (!badge) continue;
-    const ratio = measureCjkRatio(font.stack);
-    if (!ratio) continue;
-    badge.textContent = copy.ratioLabel(ratio.toFixed(2));
-    const exact = Math.abs(ratio - 2.0) <= 0.04;
-    badge.classList.toggle("ok", exact);
-    badge.classList.toggle("warn", !exact);
+function updateCodeRatio() {
+  if (state.scene !== "code") return;
+  const badge = previewBadges.querySelector(".ratio-badge");
+  if (!badge) return;
+  const ratio = measureCjkRatio(previewSpecimen.style.fontFamily);
+  if (!ratio) return;
+  badge.textContent = copy.ratioLabel(ratio.toFixed(2));
+  const exact = Math.abs(ratio - 2.0) <= 0.04;
+  badge.classList.toggle("ok", exact);
+  badge.classList.toggle("warn", !exact);
+}
+
+const loadedFamilies = new Set();
+
+function renderPickerGroups(container, list, selectedId, onPick) {
+  container.innerHTML = "";
+  const buckets = new Map();
+  for (const font of list) {
+    const key = font.playful ? "playful" : "main";
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(font);
+  }
+
+  for (const fontsInGroup of buckets.values()) {
+    const seg = document.createElement("div");
+    seg.className = "segmented";
+    for (const font of fontsInGroup) {
+      const missing = Boolean(font.installed && !installedMap.get(font.id));
+      const loading = Boolean(font.web && !loadedFamilies.has(font.family));
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seg-btn";
+      if (missing) btn.classList.add("is-missing-opt");
+      if (loading) btn.classList.add("is-loading");
+      btn.dataset.fontId = font.id;
+      btn.setAttribute("aria-pressed", String(selectedId === font.id));
+
+      if (missing) {
+        const dot = document.createElement("span");
+        dot.className = "missing-dot";
+        dot.setAttribute("aria-hidden", "true");
+        btn.append(dot);
+        btn.title = copy.notInstalledOptTitle(t(font.name));
+      } else if (loading) {
+        btn.title = copy.loading;
+      }
+
+      btn.append(document.createTextNode(shortLabel(font)));
+      btn.addEventListener("click", () => onPick(font.id));
+      seg.append(btn);
+    }
+    container.append(seg);
   }
 }
 
-function createCard(font) {
-  const card = document.createElement("article");
-  card.className = "card";
-  card.dataset.id = font.id;
-  if (font.mono) card.dataset.mono = "true";
+function renderPreview() {
+  const cfg = currentCfg();
+  const sel = currentSel();
+  const latFont = cfg.latin.find((f) => f.id === sel.latin) ?? cfg.latin[0];
+  const zhFont = cfg.chinese.find((f) => f.id === sel.chinese) ?? cfg.chinese[0];
+  const stack = buildFontStack(cfg, latFont, zhFont);
+  const template = state.scene === "code" ? codeTemplate : bodyTemplate;
+  const latMissing = Boolean(latFont.installed && !installedMap.get(latFont.id));
 
-  const missing = font.installed && !installedState.get(font.id);
-  if (missing) card.classList.add("is-missing");
+  previewCard.dataset.scene = state.scene;
+  previewCard.classList.toggle("is-missing", latMissing);
+  previewTitle.textContent = copy.sceneTitle[state.scene];
+  previewPair.textContent =
+    latFont.id === zhFont.id && latFont.bilingual
+      ? `${shortLabel(latFont)} · ${copy.nativeBadge}`
+      : `${shortLabel(latFont)} + ${shortLabel(zhFont)}`;
 
-  const nameText = t(font.name);
-  const subText = font.sub ? t(font.sub) : "";
-
-  const head = document.createElement("div");
-  head.className = "card-head";
-
-  const titleWrap = document.createElement("div");
-  titleWrap.className = "card-title-wrap";
-  const h3 = document.createElement("h3");
-  h3.className = "card-name";
-  h3.textContent = nameText;
-  titleWrap.append(h3);
-  if (subText) {
-    const sub = document.createElement("span");
-    sub.className = "card-sub";
-    sub.textContent = subText;
-    titleWrap.append(sub);
-  }
-
-  const badges = document.createElement("div");
-  badges.className = "badges";
-
-  if (font.playful) {
-    const b = document.createElement("span");
-    b.className = "badge";
-    b.textContent = copy.playful;
-    badges.append(b);
-  }
-
-  if (font.mono) {
+  // Badges & Charter/Optima info tooltip
+  previewBadges.innerHTML = "";
+  if (state.scene === "code") {
     const ratioBadge = document.createElement("span");
-    ratioBadge.className = "badge";
-    ratioBadge.id = `ratio-${font.id}`;
+    ratioBadge.className = "badge ratio-badge";
     ratioBadge.textContent = copy.loading;
-    badges.append(ratioBadge);
+    previewBadges.append(ratioBadge);
   }
 
-  if (missing) {
+  if (latMissing) {
     const warnBadge = document.createElement("span");
     warnBadge.className = "badge warn";
     warnBadge.textContent = copy.notInstalledBadge;
-    badges.append(warnBadge);
+    previewBadges.append(warnBadge);
   }
 
-  const licenseBadge = document.createElement("span");
-  licenseBadge.className = "badge";
-  licenseBadge.textContent = t(font.license);
-  badges.append(licenseBadge);
+  const licenses = [...new Set([t(latFont.license), t(zhFont.license)])];
+  for (const lic of licenses) {
+    const b = document.createElement("span");
+    b.className = "badge";
+    b.textContent = lic;
+    previewBadges.append(b);
+  }
 
-  if (font.info) {
+  if (latFont.info) {
+    const nameText = t(latFont.name);
     const infoWrap = document.createElement("span");
     infoWrap.className = "info-wrap";
 
@@ -195,80 +286,52 @@ function createCard(font) {
     const popover = document.createElement("span");
     popover.className = "info-popover";
     popover.setAttribute("role", "tooltip");
-    popover.textContent = t(font.info);
+    popover.textContent = t(latFont.info);
 
     infoWrap.append(infoBtn, popover);
-    badges.append(infoWrap);
+    previewBadges.append(infoWrap);
   }
 
-  if (font.web) {
-    const loadBadge = document.createElement("span");
-    loadBadge.className = "badge loading";
-    loadBadge.id = `load-${font.id}`;
-    loadBadge.textContent = copy.loading;
-    badges.append(loadBadge);
+  // Pickers
+  renderPickerGroups(latinPicker, cfg.latin, sel.latin, (id) => {
+    sel.latin = id;
+    syncUrl();
+    renderPreview();
+  });
+  renderPickerGroups(chinesePicker, cfg.chinese, sel.chinese, (id) => {
+    sel.chinese = id;
+    syncUrl();
+    renderPreview();
+  });
+
+  // Missing device font warning banner
+  if (latMissing) {
+    previewWarning.hidden = false;
+    previewWarning.innerHTML = WARN_ICON;
+    const span = document.createElement("span");
+    span.textContent = copy.notInstalledWarning(t(latFont.name));
+    previewWarning.append(span);
+  } else {
+    previewWarning.hidden = true;
+    previewWarning.innerHTML = "";
   }
 
-  head.append(titleWrap, badges);
-  card.append(head);
-
-  if (missing) {
-    const warn = document.createElement("div");
-    warn.className = "card-warning";
-    warn.setAttribute("role", "alert");
-    warn.innerHTML = WARN_ICON;
-    const text = document.createElement("span");
-    text.textContent = copy.notInstalledWarning(nameText);
-    warn.append(text);
-    card.append(warn);
+  // Specimen content (swap template only when scene changes)
+  if (previewSpecimen.dataset.loadedScene !== state.scene) {
+    previewSpecimen.dataset.loadedScene = state.scene;
+    previewSpecimen.innerHTML = "";
+    previewSpecimen.append(template.content.cloneNode(true));
   }
+  previewSpecimen.style.fontFamily = stack;
 
-  const wrap = document.createElement("div");
-  wrap.className = "specimen-wrap";
-
-  const specimen = document.createElement("div");
-  specimen.className = "specimen";
-  specimen.lang = "zh-CN";
-  specimen.style.fontFamily = font.stack;
-  specimen.append(specimenTemplate.content.cloneNode(true));
-
-  wrap.append(specimen);
-  card.append(wrap);
-
-  return card;
+  requestAnimationFrame(updateCodeRatio);
 }
 
-function renderGallery() {
-  gallery.innerHTML = "";
-  const visibleCategories =
-    state.cat === "all" ? categories.filter((c) => c.id !== "all") : categories.filter((c) => c.id === state.cat);
-
-  for (const cat of visibleCategories) {
-    const list = fonts.filter((f) => f.category === cat.id);
-    if (!list.length) continue;
-
-    const group = document.createElement("section");
-    group.className = "group";
-    group.setAttribute("aria-label", t(cat.label));
-
-    if (state.cat === "all") {
-      const head = document.createElement("div");
-      head.className = "group-head";
-      const h2 = document.createElement("h2");
-      h2.className = "group-title";
-      h2.textContent = `${t(cat.label)} · ${list.length}`;
-      head.append(h2);
-      group.append(head);
-    }
-
-    const cards = document.createElement("div");
-    cards.className = "cards";
-    for (const font of list) cards.append(createCard(font));
-    group.append(cards);
-    gallery.append(group);
+function applyScene() {
+  for (const btn of sceneSwitch.querySelectorAll(".seg-btn")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.scene === state.scene));
   }
-
-  requestAnimationFrame(updateMonoRatios);
+  renderPreview();
 }
 
 function applyTheme() {
@@ -287,28 +350,20 @@ function applySize() {
   }
 }
 
-function applyCategory() {
-  for (const btn of categorySwitch.querySelectorAll(".seg-btn")) {
-    btn.setAttribute("aria-pressed", String(btn.dataset.cat === state.cat));
-  }
-  renderGallery();
-  refreshLoadBadges();
-}
-
-function buildControls() {
-  for (const cat of categories) {
+function buildTopControls() {
+  for (const scene of Object.values(scenes)) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "seg-btn";
-    btn.dataset.cat = cat.id;
-    const count = cat.id === "all" ? fonts.length : fonts.filter((f) => f.category === cat.id).length;
-    btn.innerHTML = `${t(cat.label)} <span class="seg-count">${count}</span>`;
+    btn.dataset.scene = scene.id;
+    btn.textContent = t(scene.label);
     btn.addEventListener("click", () => {
-      state.cat = cat.id;
-      saveParam("cat", state.cat, "all");
-      applyCategory();
+      if (state.scene === scene.id) return;
+      state.scene = scene.id;
+      syncUrl();
+      applyScene();
     });
-    categorySwitch.append(btn);
+    sceneSwitch.append(btn);
   }
 
   for (const s of SIZES) {
@@ -319,7 +374,7 @@ function buildControls() {
     btn.textContent = `${s}px`;
     btn.addEventListener("click", () => {
       state.size = s;
-      saveParam("size", state.size, DEFAULT_SIZE);
+      syncUrl();
       applySize();
     });
     sizeSwitch.append(btn);
@@ -335,49 +390,54 @@ function buildControls() {
     btn.innerHTML = th.svg;
     btn.addEventListener("click", () => {
       state.theme = th.id;
-      saveParam("theme", state.theme, "system");
+      syncUrl();
       applyTheme();
     });
     themeSwitch.append(btn);
   }
 }
 
-const loadedFonts = new Set();
-
-function refreshLoadBadges() {
-  for (const font of fonts) {
-    if (!font.web) continue;
-    const badge = document.getElementById(`load-${font.id}`);
-    if (badge && loadedFonts.has(font.id)) badge.remove();
-  }
-}
-
 async function preloadWebFonts() {
-  const sampleText = specimenTemplate.content.textContent || "";
-  const tasks = fonts
-    .filter((f) => f.web)
-    .map(async (font) => {
-      const styles = ["400", "700", "italic 400"];
-      try {
-        const faces = await Promise.all(
-          styles.map((style) => document.fonts.load(`${style} 16px "${font.family}"`, sampleText)),
-        );
-        if (!faces.flat().length) throw new Error(`No faces for ${font.family}`);
-        loadedFonts.add(font.id);
-        refreshLoadBadges();
-        updateMonoRatios();
-      } catch {
-        statusEl.textContent = copy.failed;
+  const sampleText = `${bodyTemplate.content.textContent || ""}${codeTemplate.content.textContent || ""}`;
+  const seen = new Map();
+  for (const scene of Object.values(scenes)) {
+    for (const font of [...scene.latin, ...scene.chinese]) {
+      if (!font.web) continue;
+      const entry = seen.get(font.family) ?? { family: font.family, cjk: false, latin: false };
+      if (font.cjkStack) entry.cjk = true;
+      if (font.bilingual) entry.latin = true;
+      seen.set(font.family, entry);
+    }
+  }
+
+  const tasks = [...seen.values()].map(async (entry) => {
+    const families = [entry.family];
+    if (entry.cjk) families.push(`${entry.family} CJK`);
+    if (entry.latin) families.push(`${entry.family} Latin`);
+    const styles = ["400", "700", "italic 400"];
+    try {
+      const checks = [];
+      for (const fam of families) {
+        for (const style of styles) {
+          checks.push(document.fonts.load(`${style} 16px "${fam}"`, sampleText));
+        }
       }
-    });
+      const res = await Promise.all(checks);
+      if (!res.flat().length) throw new Error(`No faces for ${entry.family}`);
+      loadedFamilies.add(entry.family);
+      renderPreview();
+    } catch {
+      statusEl.textContent = copy.failed;
+    }
+  });
   await Promise.allSettled(tasks);
-  updateMonoRatios();
+  updateCodeRatio();
 }
 
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 
-buildControls();
+buildTopControls();
 applyTheme();
 applySize();
-applyCategory();
+applyScene();
 preloadWebFonts();

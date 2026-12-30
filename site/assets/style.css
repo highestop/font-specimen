@@ -4,6 +4,7 @@
   --card: #ffffff;
   --surface: #ededf0;
   --surface-hover: #e4e4e8;
+  --thumb: #ffffff;
   --border: #e3e3e7;
   --border-strong: #d2d2d8;
   --text: #18181b;
@@ -36,6 +37,7 @@
   --card: #18181b;
   --surface: #232327;
   --surface-hover: #2c2c32;
+  --thumb: #34343b;
   --border: #27272c;
   --border-strong: #37373e;
   --text: #f4f4f5;
@@ -210,18 +212,18 @@ a:hover {
   transition: background 120ms ease, color 120ms ease;
 }
 
-.seg-btn:hover:not(:disabled) {
+.seg-btn:hover:not(:disabled):not([aria-pressed="true"]) {
   color: var(--text);
   background: var(--surface-hover);
 }
 
 .seg-btn[aria-pressed="true"] {
-  background: var(--card);
+  background: var(--thumb);
   color: var(--text);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
 }
 
-.seg-btn.is-missing-opt {
+.seg-btn.is-missing-opt:not([aria-pressed="true"]) {
   color: var(--text-subtle);
 }
 

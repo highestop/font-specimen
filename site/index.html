@@ -4,83 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Preview Latin and Chinese typefaces together in body text and code.">
+  <meta name="description" content="Preview Latin, Chinese and bilingual monospace typefaces side by side in uniform cards.">
   <title>Font Specimen</title>
   <link rel="icon" href="./assets/icon.svg?v=3d7c70f42c" type="image/svg+xml">
-  <link rel="stylesheet" href="./fonts/fonts.css?v=634ea79505">
-  <link rel="stylesheet" href="./assets/style.css?v=f663608aa4">
-  <script type="module" src="./assets/app.js?v=02253b1e67"></script>
+  <link rel="stylesheet" href="./fonts/fonts.css?v=1d8e6c2369">
+  <link rel="stylesheet" href="./assets/style.css?v=6dbbe3200a">
+  <script type="module" src="./assets/app.js?v=aad2621e25"></script>
 </head>
 <body>
-  <main>
-    <section id="body">
-      <div class="controls">
-        <span id="body-latin-label" class="name">UI Latin</span>
-        <div id="body-latin" class="switch" role="radiogroup" aria-labelledby="body-latin-label" data-role="body" data-script="latin"></div>
-        <span id="body-chinese-label" class="name">UI 中文</span>
-        <div id="body-chinese" class="switch" role="radiogroup" aria-labelledby="body-chinese-label" data-role="body" data-script="chinese"></div>
+  <div class="page">
+    <header class="page-head">
+      <div class="brand">
+        <img class="brand-icon" src="./assets/icon.svg?v=3d7c70f42c" width="28" height="28" alt="">
+        <div>
+          <h1 id="page-title">Font Specimen</h1>
+          <p id="page-subtitle" class="subtitle"></p>
+        </div>
       </div>
-      <article lang="zh-CN" tabindex="0">
-<!-- body:start -->
-<h1>字体的声音 The Voice of Type</h1>
-<p>好的字体不会抢走文字的注意力。<strong>粗体用来强调</strong>，<em>斜体表示语气</em>，<s>删掉的内容</s> 会留下痕迹，<a href="#">链接 a link</a> 也要一眼认出。</p>
-<h2>中英混排 Mixed Script</h2>
-<p>中文与 English 混排时，看数字 2026、99.5% 和 $1,280 是否落在同一条基线上，再看“引号”、《书名》和（括号）。</p>
-<p>The quick brown fox jumps over the lazy dog. Look closely at <em>a</em>, <em>g</em>, <em>Q</em> and <em>&amp;</em>.</p>
-<h3>疏密之间 Rhythm</h3>
-<ul>
-<li>笔画少的字看留白：一、二、人、口</li>
-<li>笔画多的字看清晰度：鹰、赢、囊、麟</li>
-<li>Pairs worth checking: AV, To, fi, ffl</li>
-</ul>
-<blockquote>
-<p>排版的目的，是让文字更容易被读完。
-Good typography is felt before it is noticed.</p>
-</blockquote>
-<!-- body:end -->
-      </article>
-    </section>
-    <section id="code">
-      <div class="controls">
-        <span id="code-latin-label" class="name">Code Latin</span>
-        <div id="code-latin" class="switch" role="radiogroup" aria-labelledby="code-latin-label" data-role="code" data-script="latin"></div>
-        <span id="code-chinese-label" class="name">Code 中文</span>
-        <div id="code-chinese" class="switch" role="radiogroup" aria-labelledby="code-chinese-label" data-role="code" data-script="chinese"></div>
+      <a class="gh-link" href="https://github.com/highestop/font-specimen" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Controls">
+      <div id="category-switch" class="segmented" role="group" aria-label="Category"></div>
+
+      <div class="toolbar-right">
+        <div id="size-switch" class="segmented" role="group" aria-label="Size"></div>
+        <div id="theme-switch" class="segmented" role="group" aria-label="Theme"></div>
       </div>
-      <article lang="zh-CN" tabindex="0">
-<!-- code:start -->
-<pre><code class="language-ts"><span class="hljs-comment">// <span class="cjk">根据基础字号计算标题大小</span></span>
-<span class="hljs-keyword">type</span> <span class="hljs-title class_">Level</span> = <span class="hljs-number">1</span> | <span class="hljs-number">2</span> | <span class="hljs-number">3</span>;
-<span class="hljs-keyword">const</span> scale = { <span class="hljs-number">1</span>: <span class="hljs-number">2</span>, <span class="hljs-number">2</span>: <span class="hljs-number">1.5</span>, <span class="hljs-number">3</span>: <span class="hljs-number">1.2</span> };
-
-<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">size</span>(<span class="hljs-params"><span class="hljs-attr">base</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">level</span>: <span class="hljs-title class_">Level</span></span>) {
-  <span class="hljs-keyword">if</span> (base &lt;= <span class="hljs-number">0</span>) {
-    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;<span class="cjk">字号必须大于</span> 0&quot;</span>);
-  }
-  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${base * scale[level]}</span>px`</span>; <span class="hljs-comment">// <span class="cjk">例如</span> &quot;32px&quot;</span>
-}
-
-<span class="hljs-comment">// <span class="cjk">容易混淆的字符</span> 0O 1lI| `&#x27;&quot; {}[]() =&gt; !==</span>
-</code></pre>
-<pre><code class="language-text">+----------+----------+----------+
-| <span class="cjk">字体</span>     | Latin    | <span class="cjk">中文</span>     |
-+----------+----------+----------+
-| <span class="cjk">一个汉字</span> | 12345678 | <span class="cjk">四个汉字</span> |
-| <span class="cjk">占两格</span>   | abcdefgh | <span class="cjk">对得齐吗</span> |
-+----------+----------+----------+
-</code></pre>
-<!-- code:end -->
-      </article>
-    </section>
-  </main>
-  <footer>
-    <div class="size">
-      <label for="size">Size</label>
-      <input id="size" type="range" min="12" max="24" step="1" value="16" autocomplete="off">
-      <output for="size">16 px</output>
     </div>
-    <p id="status" role="status"></p>
-    <a href="https://github.com/highestop/font-specimen">GitHub</a>
-  </footer>
+
+    <p id="status" class="status" role="status"></p>
+
+    <main id="gallery" class="gallery"></main>
+
+    <footer class="footer">
+      <span id="footer-note"></span>
+      <a href="https://github.com/highestop/font-specimen" target="_blank" rel="noopener noreferrer">highestop/font-specimen</a>
+    </footer>
+  </div>
+
+  <template id="specimen-template">
+<!-- specimen:start -->
+<h3>字体的声音 The Voice of Type · 2026</h3>
+<p>好的字体不会抢走注意力。<strong>粗体强调</strong>，<em>斜体语气</em>，99.5%，“引号”、《书名》、一二人口、鹰赢囊麟。</p>
+<p>The quick brown fox jumps over the lazy dog. <code>0O 1lI {} [] () =&gt; !==</code></p>
+<pre><code class="language-text">| 字体名称     | 比例 | 字符辨识  |
+| ABCDEFGHIJKL | 2:1  | 0O 1lI =&gt; |
+| 中文等宽对齐 | 2:1  | {} [] ()  |
+</code></pre>
+<!-- specimen:end -->
+  </template>
+
+  <div id="measure-box" class="measure-box" aria-hidden="true"></div>
 </body>
 </html>

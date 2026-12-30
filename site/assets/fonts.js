@@ -1,73 +1,225 @@
-// Font catalog. System entries come first and are the defaults.
-// `stack` is a CSS font-family list; web fonts are declared in ../fonts/fonts.css.
-// `installed` fonts cannot be hosted, so they are offered only on devices that have them.
-// `group` splits options into separate visual boxes within the same single-choice switch.
-// Code fonts must be monospaced, including the Chinese ones.
-const system = { zh: "系统", en: "System" };
+// Font catalog for the unified card specimen gallery.
+// System baselines come first in their groups.
+// `web` fonts are self-hosted in ../fonts/fonts.css with their licenses.
+// `installed` fonts cannot be hosted due to licensing; they use the device copy
+// and show an explanation tooltip plus a warning when missing on the current device.
 
-const systemChinese = {
-  id: "system",
-  name: system,
-  stack: '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"',
-};
+const systemUiFallback =
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+const systemMonoFallback =
+  'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace';
+const systemZhFallback =
+  '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif';
 
-export const catalog = {
-  body: {
-    generic: "sans-serif",
-    latin: [
-      { id: "system", name: system, stack: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui' },
-      { id: "source-serif-4", name: "Source Serif 4", stack: '"Source Serif 4"', web: true },
-      { id: "plus-jakarta-sans", name: "Plus Jakarta Sans", stack: '"Plus Jakarta Sans"', web: true },
-      { id: "pt-sans", name: "PT Sans", stack: '"PT Sans"', web: true },
-      { id: "charter", name: "Charter", stack: '"Charter"', installed: true },
-      { id: "optima", name: "Optima", stack: '"Optima"', installed: true },
-      { id: "nunito", name: "Nunito", stack: '"Nunito"', web: true, group: "playful" },
-      { id: "lilita-one", name: "Lilita One", stack: '"Lilita One"', web: true, group: "playful" },
-    ],
-    chinese: [
-      systemChinese,
-      {
-        id: "noto-sans-sc",
-        name: { zh: "思源黑体", en: "Noto Sans SC" },
-        stack: '"Noto Sans SC"',
-        web: true,
-      },
-      {
-        id: "noto-serif-sc",
-        name: { zh: "思源宋体", en: "Noto Serif SC" },
-        stack: '"Noto Serif SC"',
-        web: true,
-      },
-      {
-        id: "lxgw-wenkai",
-        name: { zh: "霞鹜文楷", en: "LXGW WenKai" },
-        stack: '"LXGW WenKai"',
-        web: true,
-      },
-      {
-        id: "zcool-kuaile",
-        name: { zh: "站酷快乐体", en: "ZCOOL KuaiLe" },
-        stack: '"ZCOOL KuaiLe"',
-        web: true,
-        group: "playful",
-      },
-    ],
+export const categories = [
+  { id: "all", label: { zh: "全部", en: "All" } },
+  { id: "ui-latin", label: { zh: "界面英文", en: "UI Latin" } },
+  { id: "ui-zh", label: { zh: "界面中文", en: "UI 中文" } },
+  { id: "code", label: { zh: "代码等宽", en: "Code" } },
+];
+
+export const fonts = [
+  // UI Latin
+  {
+    id: "system-ui",
+    name: { zh: "系统界面默认", en: "System UI" },
+    sub: { zh: "macOS 为 SF Pro + 苹方", en: "SF Pro + PingFang on macOS" },
+    category: "ui-latin",
+    stack: systemUiFallback,
+    system: true,
+    license: { zh: "系统默认", en: "System" },
   },
-  code: {
-    generic: "monospace",
-    latin: [
-      { id: "system", name: system, stack: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" },
-      { id: "source-code-pro", name: "Source Code Pro", stack: '"Source Code Pro"', web: true },
-      { id: "pt-mono", name: "PT Mono", stack: '"PT Mono"', web: true },
-    ],
-    chinese: [
-      systemChinese,
-      {
-        id: "lxgw-wenkai-mono",
-        name: { zh: "霞鹜文楷等宽", en: "LXGW WenKai Mono" },
-        stack: '"LXGW WenKai Mono"',
-        web: true,
-      },
-    ],
+  {
+    id: "source-serif-4",
+    name: "Source Serif 4",
+    sub: { zh: "衬线 · 英文", en: "Serif · Latin" },
+    category: "ui-latin",
+    stack: `"Source Serif 4", ${systemZhFallback}`,
+    web: true,
+    family: "Source Serif 4",
+    license: "OFL-1.1",
   },
-};
+  {
+    id: "plus-jakarta-sans",
+    name: "Plus Jakarta Sans",
+    sub: { zh: "现代无衬线 · 英文", en: "Geometric Sans · Latin" },
+    category: "ui-latin",
+    stack: `"Plus Jakarta Sans", ${systemZhFallback}`,
+    web: true,
+    family: "Plus Jakarta Sans",
+    license: "OFL-1.1",
+  },
+  {
+    id: "pt-sans",
+    name: "PT Sans",
+    sub: { zh: "人文无衬线 · 英文", en: "Humanist Sans · Latin" },
+    category: "ui-latin",
+    stack: `"PT Sans", ${systemZhFallback}`,
+    web: true,
+    family: "PT Sans",
+    license: "OFL-1.1",
+  },
+  {
+    id: "charter",
+    name: "Charter",
+    sub: { zh: "衬线 · 设备本地字体", en: "Serif · Device font" },
+    category: "ui-latin",
+    stack: `"Charter", ${systemZhFallback}`,
+    installed: true,
+    family: "Charter",
+    license: { zh: "设备内置", en: "Device copy" },
+    info: {
+      zh: "Charter 的许可协议不允许在网页中直接打包分发，只能调用当前设备已安装的本地副本（如 macOS / iOS 系统内置）。",
+      en: "Charter’s license does not allow hosting or redistributing font files on the web, so this card can only use a copy already installed on your device (such as the one bundled with macOS/iOS).",
+    },
+  },
+  {
+    id: "optima",
+    name: "Optima",
+    sub: { zh: "人文无衬线 · 设备本地字体", en: "Humanist Sans · Device font" },
+    category: "ui-latin",
+    stack: `"Optima", ${systemZhFallback}`,
+    installed: true,
+    family: "Optima",
+    license: { zh: "商业字体", en: "Commercial" },
+    info: {
+      zh: "Optima 是商业版权字体，不能免费嵌入网页直接分发，只能调用当前设备已安装的本地副本（如 macOS / iOS 系统内置）。",
+      en: "Optima is a commercial typeface and cannot be embedded or redistributed here, so this card can only use a copy already installed on your device (such as the one bundled with macOS/iOS).",
+    },
+  },
+  {
+    id: "nunito",
+    name: "Nunito",
+    sub: { zh: "圆体 · 英文", en: "Rounded Sans · Latin" },
+    category: "ui-latin",
+    stack: `"Nunito", ${systemZhFallback}`,
+    web: true,
+    family: "Nunito",
+    playful: true,
+    license: "OFL-1.1",
+  },
+  {
+    id: "lilita-one",
+    name: "Lilita One",
+    sub: { zh: "展示体 · 英文", en: "Display · Latin" },
+    category: "ui-latin",
+    stack: `"Lilita One", ${systemZhFallback}`,
+    web: true,
+    family: "Lilita One",
+    playful: true,
+    license: "OFL-1.1",
+  },
+
+  // UI Chinese
+  {
+    id: "noto-sans-sc",
+    name: { zh: "思源黑体", en: "Noto Sans SC" },
+    sub: { zh: "Noto Sans SC · 无衬线", en: "Sans-serif · CJK" },
+    category: "ui-zh",
+    stack: `"Noto Sans SC", ${systemUiFallback}`,
+    web: true,
+    family: "Noto Sans SC",
+    license: "OFL-1.1",
+  },
+  {
+    id: "noto-serif-sc",
+    name: { zh: "思源宋体", en: "Noto Serif SC" },
+    sub: { zh: "Noto Serif SC · 衬线", en: "Serif · CJK" },
+    category: "ui-zh",
+    stack: `"Noto Serif SC", ${systemUiFallback}`,
+    web: true,
+    family: "Noto Serif SC",
+    license: "OFL-1.1",
+  },
+  {
+    id: "lxgw-wenkai",
+    name: { zh: "霞鹜文楷", en: "LXGW WenKai" },
+    sub: { zh: "LXGW WenKai · 楷体阅读", en: "Kai · CJK" },
+    category: "ui-zh",
+    stack: `"LXGW WenKai", ${systemUiFallback}`,
+    web: true,
+    family: "LXGW WenKai",
+    license: "OFL-1.1",
+  },
+  {
+    id: "zcool-kuaile",
+    name: { zh: "站酷快乐体", en: "ZCOOL KuaiLe" },
+    sub: { zh: "ZCOOL KuaiLe · 趣味手写", en: "Playful · CJK" },
+    category: "ui-zh",
+    stack: `"ZCOOL KuaiLe", ${systemUiFallback}`,
+    web: true,
+    family: "ZCOOL KuaiLe",
+    playful: true,
+    license: "OFL-1.1",
+  },
+
+  // Code & Monospace
+  {
+    id: "system-mono",
+    name: { zh: "系统等宽默认", en: "System Mono" },
+    sub: { zh: "macOS 为 SF Mono + 苹方回退", en: "SF Mono + PingFang fallback on macOS" },
+    category: "code",
+    stack: systemMonoFallback,
+    system: true,
+    mono: true,
+    license: { zh: "系统默认", en: "System" },
+  },
+  {
+    id: "source-code-pro",
+    name: "Source Code Pro",
+    sub: { zh: "英文等宽 · 中文回退系统", en: "Latin Mono · System CJK fallback" },
+    category: "code",
+    stack: `"Source Code Pro", ${systemMonoFallback}`,
+    web: true,
+    family: "Source Code Pro",
+    mono: true,
+    license: "OFL-1.1",
+  },
+  {
+    id: "pt-mono",
+    name: "PT Mono",
+    sub: { zh: "英文等宽 · 中文回退系统", en: "Latin Mono · System CJK fallback" },
+    category: "code",
+    stack: `"PT Mono", ${systemMonoFallback}`,
+    web: true,
+    family: "PT Mono",
+    mono: true,
+    license: "OFL-1.1",
+  },
+  {
+    id: "lxgw-wenkai-mono",
+    name: { zh: "霞鹜文楷等宽", en: "LXGW WenKai Mono" },
+    sub: { zh: "LXGW WenKai Mono · 中英 2:1 等宽", en: "Bilingual 2:1 Mono · Kai" },
+    category: "code",
+    stack: `"LXGW WenKai Mono", monospace`,
+    web: true,
+    family: "LXGW WenKai Mono",
+    mono: true,
+    cjkMono: true,
+    license: "OFL-1.1",
+  },
+  {
+    id: "noto-sans-mono-cjk-sc",
+    name: "Noto Sans Mono CJK SC",
+    sub: { zh: "Noto 思源等宽 · 中英 2:1 等宽", en: "Bilingual 2:1 Mono · Sans" },
+    category: "code",
+    stack: `"Noto Sans Mono CJK SC", monospace`,
+    web: true,
+    family: "Noto Sans Mono CJK SC",
+    mono: true,
+    cjkMono: true,
+    license: "OFL-1.1",
+  },
+  {
+    id: "maple-mono-cn",
+    name: "Maple Mono CN",
+    sub: { zh: "圆角中英 2:1 等宽 · 编程连字", en: "Bilingual 2:1 Mono · Rounded & Ligatures" },
+    category: "code",
+    stack: `"Maple Mono CN", monospace`,
+    web: true,
+    family: "Maple Mono CN",
+    mono: true,
+    cjkMono: true,
+    license: "OFL-1.1",
+  },
+];
